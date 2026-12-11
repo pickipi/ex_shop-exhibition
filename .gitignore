@@ -1,0 +1,52 @@
+### Build ###
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### 민감정보: 개인 DB 계정·비밀번호 (절대 커밋 금지) ###
+src/main/resources/application-local.yml
+.env
+
+### 업로드·시드 이미지 (저작권 이미지 커밋 금지, 팀원 간 드라이브로 공유) ###
+uploads/
+src/main/resources/static/images/seed/
+
+### Eclipse / STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache
+bin/
+.metadata/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+### VS Code ###
+.vscode/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Logs ###
+*.log
+logs/

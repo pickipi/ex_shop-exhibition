@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: ssf-exhibition
+  profiles:
+    active: local           # application-local.yml(개인 DB 설정)을 덮어쓰기로 추가 적용
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false            # 개발 중 새로고침 반영
+  servlet:
+    multipart:
+      max-file-size: 10MB   # 관리자 이미지 업로드
+      max-request-size: 30MB
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.ssf.exhibition.**.domain   # 각 도메인의 domain 패키지(VO)를 별칭으로 등록
+  configuration:
+    map-underscore-to-camel-case: true   # exhibition_id → exhibitionId 자동 매핑
+
+logging:
+  level:
+    com.ssf.exhibition: debug            # 실행 SQL 로그
+
+file:
+  upload-dir: ./uploads     # 업로드 이미지 저장 폴더 (커스텀 키)

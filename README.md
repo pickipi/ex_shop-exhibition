@@ -9,13 +9,17 @@ SSFshop 기획전 탭을 참고해 쇼핑몰 **기획전** 기능(관리자 등�
 ## 기술 스택
 | 구분 | 내용 |
 |---|---|
-| Backend | Java 17, Spring Boot 4.0.x, Maven, MyBatis or JPA |
-| Frontend | 미정(Thymeleaf 등), JavaScript |
-| DB | 미정 |
-| 설정 | YAML (`application.yml`, 개인 설정은 `application-local.yml`) |
+| Backend | Java 17, Spring Boot 4.0.x, Maven, MyBatis |
+| Frontend | Thymeleaf, JavaScript |
+| DB | Oracle (XE 21c) |
+| 설정 | YAML (`application.yaml`, 개인 DB 설정은 `application-local.yml`) |
 
 ## 실행 방법
-- `실행` (Eclipse: Run As › Spring Boot App 등 -> http://localhost:8080)
+1. SQL Developer에서 `src/main/resources/sql/` 스크립트를 순서대로 실행
+   - `00_create_user.sql` (SYSTEM 계정, 처음 한 번) → `01_schema.sql` → `02_code_data.sql` (exhibition 계정)
+2. `src/main/resources/application-local.yml.example`을 복사해서 이름을 `application-local.yml`로 바꾸고 DB 비밀번호 입력 (GitHub에 올라가지 않음)
+3. 상품 이미지는 `src/main/resources/static/images/seed/`에 넣기 (GitHub에 올라가지 않음)
+4. `ExhibitionApplication` 실행 (Eclipse: Run As › Spring Boot App 등) → http://localhost:8080
 
 ## 브랜치
 ```

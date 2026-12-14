@@ -1,3 +1,34 @@
 spring:
   application:
     name: exhibition
+  profiles:
+    active: local           # application-local.yml(개인 DB 접속 정보)을 덮어쓰기로 추가 적용
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false            # 개발 중 새로고침 반영
+  servlet:
+    multipart:
+      max-file-size: 10MB   # 기획전·패턴 이미지 업로드
+      max-request-size: 30MB
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  type-aliases-package: com.shoppingmall.exhibition.**.domain
+  configuration:
+    map-underscore-to-camel-case: true   # 밑줄 컬럼(PRD_NAME) → prdName. 밑줄 없는 PRDNAME도 대소문자 무시로 prdName에 매핑됨
+    jdbc-type-for-null: "NULL"           # Oracle에 null 값 INSERT 시 오류 방지
+
+logging:
+  level:
+    com.shoppingmall.exhibition: debug   # 실행 SQL 로그
+
+file:
+  upload-dir: ./uploads     # 업로드 이미지 저장 폴더 (커스텀 키)

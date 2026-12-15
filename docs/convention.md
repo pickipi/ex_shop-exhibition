@@ -48,3 +48,7 @@ main ← develop ← practice ← 기능 브랜치(feat/#3-exhibition-structure 
 ## 5. 금지 사항
 - `application-local.yml`(DB 비밀번호) 커밋 금지 → 새로 만들 땐 `.example` 파일만 수정
 - SSF 상품 이미지(`static/images/seed/`) 커밋 금지 → 드라이브로 공유
+
+## 6. 개선 항목
+- 알려진 오타 : 기존 SQL의 `PRODUCTGROUPINFO` 테이블의 전시기간 컬럼이 `PRDGRPRRIOD`로 되어있음 -> ✅`PRDGRPERIOD`
+- main까지 구조가 병합되어있기때문에 PRRIOD로 그대로 진행

@@ -21,5 +21,29 @@
 		<result property="prdIdx" column="PRDIDX"/>
 		<result property="prdgrPrdView" column="PRDGRPRDVIEW"/>
 	</resultMap>
-
+	
+	<!--TABLE : PRODUCT-PATTERN-INFO-->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductPatternInfoVo" id="productPatternInfoMap">
+		<result property="prdgrptIdx" column="PRDPTIDX"/>
+		<result property="prdgrIdx" column="PRDGRIDX"/>
+		<result property="prdptType" column="PRDPTTYPE"/>
+		<result property="prdptSort" column="PRDPTSORT"/>
+		<result property="prdptView" column="PRDPTVIEW"/>
+	</resultMap>
+	
+	<!--TABLE : PRODUCT-PATTERN-DETAIL-->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductPatternDetailVo" id="productPatternDetailMap">
+		<result property="ptDetailIdx" column="PTDETAILIDX"/>
+		<result property="prdgrIdx" column="PRDGRIDX"/>
+		<result property="prdptIdx" column="PRDPTIDX"/>
+		<result property="prdIdx" column="PRDIDX"/>
+		<result property="ptDetailType" column="PTDETAILTYPE"/>
+		<result property="ptDetailImg" column="PTDETAILIMG"/>
+		<result property="ptDetailDesc" column="PTDETAILDESC"/>
+		<result property="ptDetailMv" column="PTDETAILMV"/>
+		<result property="ptDetailView" column="PTDETAILVIEW"/>
+	</resultMap>
+	
+	<!--TODO: 쿼리-->
+	
 </mapper>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="productGroup">
+
+	<!--TABLE : PRODUCT-GROUP-INFO -->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductGroupInfoVo" id="productGroupInfoMap">
+		<result property="prdgrIdx" column="PRDGRIDX"/>
+		<result property="prdgrBr" column="PRDGRBR"/>
+		<result property="prdgrTm" column="PRDGRTM"/>
+		<result property="prdgrName" column="PRDGRNAME"/>
+		<result property="prdgrImg" column="PRDGRIMG"/>
+		<result property="prdgrView" column="PRDGRVIEW"/>
+		<result property="prdgrPrriod" column="PRDGRPRRIOD"/>
+		<result property="prdgrSale" column="PRDGRSALE"/>
+	</resultMap>
+	
+	<!--TABLE : PRODUCT-GROUP-PRODUCT-->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductGroupProductVo" id="productGroupProductMap">
+		<result property="prdgrPrdIdx" column="PRDGRPRDIDX"/>
+		<result property="prdgrIdx" column="PRDGRIDX"/>
+		<result property="prdIdx" column="PRDIDX"/>
+		<result property="prdgrPrdView" column="PRDGRPRDVIEW"/>
+	</resultMap>
+
+</mapper>

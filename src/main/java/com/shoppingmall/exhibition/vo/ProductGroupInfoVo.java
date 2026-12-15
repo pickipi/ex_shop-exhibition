@@ -1,6 +1,6 @@
 package com.shoppingmall.exhibition.vo;
 
-public class ProductGroupVo { // 상품그룹
+public class ProductGroupInfoVo { // 상품그룹
 	
 	private int prdgrIdx; // 인덱스
 	private String prdgrBr; // 브랜드

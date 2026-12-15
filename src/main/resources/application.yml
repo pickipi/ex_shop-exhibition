@@ -21,7 +21,7 @@ server:
 
 mybatis:
   mapper-locations: classpath:mapper/**/*.xml
-  type-aliases-package: com.shoppingmall.exhibition.**.domain
+  type-aliases-package: com.shoppingmall.exhibition.**.vo
   configuration:
     map-underscore-to-camel-case: true   # 밑줄 컬럼(PRD_NAME) → prdName. 밑줄 없는 PRDNAME도 대소문자 무시로 prdName에 매핑됨
     jdbc-type-for-null: "NULL"           # Oracle에 null 값 INSERT 시 오류 방지

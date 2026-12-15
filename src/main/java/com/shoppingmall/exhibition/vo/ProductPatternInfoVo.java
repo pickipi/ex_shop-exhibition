@@ -1,0 +1,41 @@
+package com.shoppingmall.exhibition.vo;
+
+public class ProductPatternInfoVo { // 상단상품패턴정보
+	
+	private int prdptIdx; // 상품패턴키
+	private int prdgrIdx; // 상품그룹키
+	private String prdptType; // 패턴타입
+	private String prdptSort; // 패턴순서
+	private String prdptView; // 전시여부
+	
+	public int getPrdptIdx() {
+		return prdptIdx;
+	}
+	public void setPrdptIdx(int prdptIdx) {
+		this.prdptIdx = prdptIdx;
+	}
+	public int getPrdgrIdx() {
+		return prdgrIdx;
+	}
+	public void setPrdgrIdx(int prdgrIdx) {
+		this.prdgrIdx = prdgrIdx;
+	}
+	public String getPrdptType() {
+		return prdptType;
+	}
+	public void setPrdptType(String prdptType) {
+		this.prdptType = prdptType;
+	}
+	public String getPrdptSort() {
+		return prdptSort;
+	}
+	public void setPrdptSort(String prdptSort) {
+		this.prdptSort = prdptSort;
+	}
+	public String getPrdptView() {
+		return prdptView;
+	}
+	public void setPrdptView(String prdptView) {
+		this.prdptView = prdptView;
+	}
+}

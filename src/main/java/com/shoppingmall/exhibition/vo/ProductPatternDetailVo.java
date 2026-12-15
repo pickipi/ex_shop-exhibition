@@ -4,7 +4,7 @@ public class ProductPatternDetailVo { // 상단상품패턴상세
 	
 	private int ptDetailIdx; // 상단패턴상세키
 	private int prdptIdx; // 상단패턴키
-	private int prdgrIdx; // 상단그룹키
+	private int prdgrIdx; // 상품그룹키
 	private String ptDetailType; // 상세타입
 	private String ptDetailImg; // 상세이미지
 	private String ptDetailDesc; // 상세설명

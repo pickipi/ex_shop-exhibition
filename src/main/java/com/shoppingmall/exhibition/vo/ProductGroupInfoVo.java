@@ -7,7 +7,7 @@ public class ProductGroupInfoVo { // 상품그룹
 	private String prdgrTm; // 테마
 	private String prdgrName; // 상품그룹명
 	private String prdgrImg; // 이미지
-	private String prdgrView; // 브랜드
+	private String prdgrView; // 전시여부
 	private String prdgrPrriod; // 전시기간
 	private String prdgrSale; // 할인율
 	

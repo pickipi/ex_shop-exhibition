@@ -1,12 +1,21 @@
 package com.shoppingmall.exhibition.vo;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+
 public class ProductInfoVo { // 상품정보
 	
 	private int prdIdx; // 상품정보키
 	private String prdBr; // 상품브랜드
 	private String prdCtgr; // 상품카테고리
-	private String prdName; // 상품명
+	
+	@NotBlank(message = "상품명을 입력하세요.")
+	private String prdName;
+
+	@NotBlank(message = "가격을 입력하세요.")
+	@Pattern(regexp = "\\d+", message = "가격은 숫자만 입력하세요.")
 	private String prdPrc; // 상품가격
+	
 	private String prdView; // 상품전시여부
 	private String prdImg; // 상품이미지
 	

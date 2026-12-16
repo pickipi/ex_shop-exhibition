@@ -29,7 +29,7 @@ public class ProductInfoServiceImpl implements ProductInfoService{
 		}
 		
 		for(ProductInfoVo prd : products) {
-			logger.info("등록된 상품 : {}의 가격 : {}", prd.getPrdName(), prd.getPrdPrc());
+			logger.info("등록된 상품 : {}의 가격 : {}원", prd.getPrdName(), prd.getPrdPrc());
 		}
 		
 		return products;

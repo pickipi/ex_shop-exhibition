@@ -25,7 +25,6 @@ public class ProductInfoController {
 	
 	private static final Logger logger = LoggerFactory.getLogger(ProductInfoController.class);
 	
-	// TODO: 상품 등록 화면
 	// 상품 등록 폼
 	@RequestMapping(value = "/admin/insert-product", method = RequestMethod.GET)
 	public String insertProductForm(Model model) {
@@ -46,6 +45,7 @@ public class ProductInfoController {
 		
 		productInfoService.insertProduct(productInfoVo);
 		redirectAttributes.addFlashAttribute("msg", "상품이 등록되었습니다.");
+		logger.info("상품 등록 완료 : {} - {}, {}", productInfoVo.getPrdIdx(), productInfoVo.getPrdName(), productInfoVo.getPrdPrc());
 		
 		return "redirect:/admin/product-list";
 	}

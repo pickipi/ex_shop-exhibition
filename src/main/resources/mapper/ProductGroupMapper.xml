@@ -24,5 +24,32 @@
 	
 	<!--Query-->
 	
-	
+	<!--INSERT-->
+	<insert id="insertProductGroup" parameterType="com.shoppingmall.exhibition.vo.ProductInfoGroupVo">
+		<selectKey keyProperty="prdgrIdx" resultType="integer" order="BEFORE">
+			SELECT NVL(MAX(PRDGRIDX)), 0) + 1
+			FROM PRODUCTGROUPINFO
+		</selectKey>
+		INSERT INTO
+		PRODUCTGROUPINFO
+		(PRDGRIDX
+		,PRDGRBR
+		, PRDGRTM
+		, PRDGRNAME
+		, PRDGRIMG
+		, PRDGRVIEW
+		, PRDGRPRRIOD
+		, PRDGRSALE
+		)
+		VALUES
+		(#{prdgrIdx}
+		,#{prdgrBr}
+		,#{prdgrTm}
+		,#{prdgrName}
+		,#{prdgrImg}
+		,#{prdgrView}
+		,#{prdgrPrriod}
+		,#{prdgrSale}
+		)
+	</insert>
 </mapper>

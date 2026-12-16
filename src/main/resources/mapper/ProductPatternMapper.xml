@@ -24,6 +24,28 @@
 		<result property="ptDetailView" column="PTDETAILVIEW"/>
 	</resultMap>
 	
-	<!--TODO: 쿼리-->
+	<!--Query-->
 	
+	<!--INSERT-->
+	<insert id="insertProductPattern" parameterType="com.shoppingmall.exhibition.vo.ProductPatternInfoVo">
+		<selectKey keyProperty="prdptIdx" resultType="integer" order="BEFORE">
+			SELECT NVL(MAX(PRDPTIDX)), 0) + 1
+			FROM PRODUCTPATTERNINFO
+		</selectKey>
+		INSERT INTO
+		PRODUCTPATTERNINFO
+		(PRDPTIDX
+		,PRDGRIDX
+		, PRDPTTYPE
+		, PRDPTSORT
+		, PRDPTVIEW
+		)
+		VALUES
+		(#{prdptIdx}
+		,#{prdgrIdx}
+		,#{prdptType}
+		,#{prdptSort}
+		,#{prdptView}
+		)
+	</insert>
 </mapper>

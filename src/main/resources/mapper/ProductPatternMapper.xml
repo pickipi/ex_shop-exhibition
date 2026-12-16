@@ -4,7 +4,7 @@
 
 	<!--TABLE : PRODUCT-PATTERN-INFO-->
 	<resultMap type="com.shoppingmall.exhibition.vo.ProductPatternInfoVo" id="productPatternInfoMap">
-		<result property="prdgrptIdx" column="PRDPTIDX"/>
+		<result property="prdptIdx" column="PRDPTIDX"/>
 		<result property="prdgrIdx" column="PRDGRIDX"/>
 		<result property="prdptType" column="PRDPTTYPE"/>
 		<result property="prdptSort" column="PRDPTSORT"/>

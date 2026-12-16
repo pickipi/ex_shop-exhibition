@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>상품정보 목록 조회</title>
+<style>
+	table, th, td {
+		border: 1px solid black;
+	}
+	table{ 
+		width: 30%;
+		margin: 0 auto;
+	}
+</style>
+</head>
+<body>
+<table>
+	<tr><!--헤더-->
+		<th style="text-align:center;">브랜드</th> 
+		<th style="text-align:center;">상품명</th>
+		<th style="text-align:center;">가격</th>
+	</tr>
+	<tr th:each="p : ${products}">
+		<td th:text="${p.prdBr}">브랜드</td>
+		<td th:text="${p.prdName}">상품명</td>
+		<td th:text="|${#numbers.formatInteger(p.prdPrc, 3, 'COMMA')}원|">가격</td> <!--가격 포맷팅-->
+	</tr>
+</table>
+
+</body>
+</html>

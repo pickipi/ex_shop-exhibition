@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.shoppingmall.exhibition.mapper.ProductInfoMapper;
 import com.shoppingmall.exhibition.service.ProductInfoService;
@@ -33,5 +34,21 @@ public class ProductInfoServiceImpl implements ProductInfoService{
 		}
 		
 		return products;
+	}
+
+	@Override
+	@Transactional(rollbackFor = Exception.class)
+	public int insertProduct(ProductInfoVo productInfoVo) throws Exception {
+		int result = productInfoMapper.insertProduct(productInfoVo);
+		
+		if(result != 1) throw new IllegalStateException("상품 등록 실패");
+		
+		logger.info("{}번 - 등록할 상품명 : {}, 가격 : {}, 전시여부 : {}"
+				, productInfoVo.getPrdIdx()
+				, productInfoVo.getPrdName()
+				, productInfoVo.getPrdPrc()
+				, productInfoVo.getPrdView());
+		
+		return result;
 	}
 }

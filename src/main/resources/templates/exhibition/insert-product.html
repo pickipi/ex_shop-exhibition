@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>상품 등록 페이지</title>
+</head>
+<body>
+<div style="border: 1px solid black;">
+	<h1><br />상품 등록</h1>
+
+	<form th:action="@{/admin/insert-product}" th:object="${productInfoVo}" method="post">
+		<p th:if="${msg}" th:text="${msg}"></p>
+		<table>
+			<tr><!--헤더-->
+				<th></th>
+				<th style="text-align:center;">브랜드</th>
+				<th style="text-align:center;">카테고리</th>
+				<th style="text-align:center;">상품명</th>
+				<th style="text-align:center;">가격</th>
+			</tr>
+			<tr>
+				<td><input type="checkbox" th:field="*{prdView}" value="Y" /></td><!--체크 = 전시(Y)-->
+				<td><input type="text" th:field="*{prdBr}" /></td>
+				<td><input type="text" th:field="*{prdCtgr}" /></td>
+				<td>
+					<input type="text" th:field="*{prdName}" required />
+					<span th:if="${#fields.hasErrors('prdName')}" th:errors="*{prdName}" style="color:red"></span>
+				</td>
+				<td>
+					<input type="number" th:field="*{prdPrc}" placeholder="0" required min="0" />
+					<span th:if="${#fields.hasErrors('prdPrc')}" th:errors="*{prdPrc}" style="color:red"></span>
+				</td>
+			</tr>
+		</table>
+		<button type="submit">저장</button>
+	</form>
+</div>
+</body>
+</html>

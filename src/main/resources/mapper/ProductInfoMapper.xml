@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shoppingmall.exhibition.mapper.ProductInfoMapper">
+
+	<!--TABLE : PRODUCT-INFO -->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductInfoVo" id="productInfoMap">
+		<result property="prdIdx" column="PRDIDX"/>
+		<result property="prdBr" column="PRDBR"/>
+		<result property="prdCtgr" column="PRDCTGR"/>
+		<result property="prdName" column="PRDNAME"/>
+		<result property="prdPrc" column="PRDPRC"/>
+		<result property="prdView" column="PRDVIEW"/>
+		<result property="prdImg" column="PRDIMG"/>
+	</resultMap>
+	
+	<!--Query-->
+	
+	<!--SELECT-->
+	<select id="selectProductInfo" parameterType="com.shoppingmall.exhibition.vo.ProductInfoVo" resultMap="productInfoMap">
+		SELECT
+			PRDIDX
+			, PRDBR
+			, PRDCTGR
+			, PRDNAME
+			, PRDPRC
+			, PRDVIEW
+			, PRDIMG
+		FROM
+			PRODUCTINFO
+	</select>
+	
+	<!--INSERT-->
+	<insert id="insertProduct" parameterType="com.shoppingmall.exhibition.vo.ProductInfoVo">
+		<selectKey keyProperty="prdIdx" resultType="integer" order="BEFORE">
+			SELECT NVL(MAX(TO_NUMBER(PRDIDX)), 0) + 1
+			FROM PRODUCTINFO
+		</selectKey>
+		INSERT INTO
+		PRODUCTINFO
+		(PRDIDX
+		,PRDBR
+		, PRDCTGR
+		, PRDNAME
+		, PRDPRC
+		, PRDVIEW
+		, PRDIMG
+		)
+		VALUES
+		(#{prdIdx}
+		,#{prdBr}
+		,#{prdCtgr}
+		,#{prdName}
+		,#{prdPrc}
+		,#{prdView}
+		,#{prdImg}
+		)
+	</insert>
+</mapper>

@@ -29,4 +29,30 @@
 			PRODUCTINFO
 	</select>
 	
+	<!--INSERT-->
+	<insert id="insertProduct" parameterType="com.shoppingmall.exhibition.vo.ProductInfoVo">
+		<selectKey keyProperty="prdIdx" resultType="integer" order="BEFORE">
+			SELECT NVL(MAX(TO_NUMBER(PRDIDX)), 0) + 1
+			FROM PRODUCTINFO
+		</selectKey>
+		INSERT INTO
+		PRODUCTINFO
+		(PRDIDX
+		,PRDBR
+		, PRDCTGR
+		, PRDNAME
+		, PRDPRC
+		, PRDVIEW
+		, PRDIMG
+		)
+		VALUES
+		(#{prdIdx}
+		,#{prdBr}
+		,#{prdCtgr}
+		,#{prdName}
+		,#{prdPrc}
+		,#{prdView}
+		,#{prdImg}
+		)
+	</insert>
 </mapper>

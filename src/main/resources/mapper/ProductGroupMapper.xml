@@ -22,6 +22,7 @@
 		<result property="prdgrPrdView" column="PRDGRPRDVIEW"/>
 	</resultMap>
 	
-	<!--TODO: 쿼리-->
+	<!--Query-->
+	
 	
 </mapper>

@@ -1,0 +1,138 @@
+@charset "UTF-8";
+
+.exhibition-container {
+	max-width : 1440px;
+	margin : 0 auto;
+	padding: 40px 24px;
+	box-sizing: border-box;
+}
+
+.exhibition-container h1 {
+	text-align: center;
+	font-size: 40px;
+	font-weight: 410;
+	margin-bottom: 40px;
+}
+
+.filter-area {
+	display: flex;
+	justify-content: flex-end;
+	gap: 24px;
+	margin-bottom: 24px;
+}
+
+.filter-area select {
+	border: none;
+	background: transparent;
+	font-size: 14px;
+	cursor: pointer;
+	padding: 8px 2px;
+	width: auto;
+	field-sizing: content;
+	outline: none;
+}
+
+@supports (appearance: base-select) {
+    .filter-area select,
+    .filter-area select::picker(select) {
+        appearance: base-select;
+    }
+
+    .filter-area select::picker(select) {
+	    background: white;
+	    border: 1px solid #ddd;
+	    padding: 8px;
+	    max-height: 240px;
+	    overflow-y: auto;
+	    scrollbar-width: thin;
+    }
+
+    .filter-area select option {
+        padding: 10px 12px;
+    }
+}
+
+#exhibition-list {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	column-gap: 15px;
+	row-gap: 90px;
+	margin-bottom: 90px;
+}
+
+#exhibition-list img {
+	width: 340px;
+	height: 500px;
+}
+
+.exhibition-card h4 {
+	margin: 0 0;
+}
+
+.exhibition-card p {
+	margin: 0 0;
+}
+
+#pagination {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+}
+
+#pagination button{
+	border: none;
+	background: transparent;
+	padding: 4px;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+#pagination button.active {
+	font-weight: 700;
+}
+
+#error-container:not(:empty) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 40vh;
+	gap: 16px;
+}
+
+#error-container h1 {
+	font-size: 32px;
+	font-weight: 600;
+	color: #222;
+	margin: 0;
+	text-align: center;
+}
+
+#error-container h3 {
+	font-size: 16px;
+	font-weight: 400;
+	color: #777;
+	margin: 0;
+	text-align: center;
+}
+
+#error-container button {
+	background-color: #222;
+	color: white;
+	border: none;
+	padding: 14px 28px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	margin-top: 16px;
+}
+
+.exhibition-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #777;
+    margin: 0;
+}

@@ -41,7 +41,7 @@ public class ExhibitionListController {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "페이지는 1 이상이어야 합니다.");
 		}
 
-		final int size = 5;
+		final int size = 60;
 
 		List<ExhibitionListVO> exhibitions = service.selectExhibitionList(brand, theme, page, size);
 

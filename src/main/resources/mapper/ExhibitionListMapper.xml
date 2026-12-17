@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.shoppingmall.exhibition.mapper.ExhibitionListMapper">
+
+    <resultMap type="com.shoppingmall.exhibition.vo.ExhibitionListVO" id="exhibitionListVo">
+        <id property="id" column="PRDGRIDX" />
+        <result property="name" column="PRDGRNAME" />
+        <result property="image" column="PRDGRIMG" />
+        <result property="brand" column="PRDGRBR" />
+        <result property="theme" column="PRDGRTM" />
+    </resultMap>
+    
+    <sql id="exhibitionListCondition">
+        PRDGRVIEW = 'Y' AND
+        TRUNC(SYSDATE) BETWEEN
+            TO_DATE(SUBSTR(PRDGRPRRIOD, 1, 10), 'YYYY-MM-DD')
+            AND
+            TO_DATE(SUBSTR(PRDGRPRRIOD, 12, 10), 'YYYY-MM-DD')
+    </sql>
+
+    <select id="selectExhibitionList" resultMap="exhibitionListVo">
+        SELECT
+            PRDGRIDX,
+            PRDGRNAME,
+            PRDGRIMG,
+            PRDGRBR,
+            PRDGRTM
+        FROM
+            PRODUCTGROUPINFO
+        <where>
+            <include refid="exhibitionListCondition" />
+            <if test="brand != null and brand != ''">
+                AND PRDGRBR = #{brand}
+            </if>
+            <if test="theme != null and theme != ''">
+                AND PRDGRTM = #{theme}
+            </if>
+        </where>
+        ORDER BY
+            PRDGRIDX DESC
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{size} ROWS ONLY
+    </select>
+    
+    <select id="countExhibitionList" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM
+            PRODUCTGROUPINFO
+        <where>
+            <include refid="exhibitionListCondition" />
+            <if test="brand != null and brand != ''">
+                AND PRDGRBR = #{brand}
+            </if>
+            <if test="theme != null and theme != ''">
+                AND PRDGRTM = #{theme}
+            </if>
+        </where>
+    </select>
+    
+    <select id="selectBrands" resultType="String">
+        SELECT
+            DISTINCT PRDGRBR
+        FROM
+            PRODUCTGROUPINFO
+        <where>
+            <include refid="exhibitionListCondition" />
+            AND PRDGRBR IS NOT NULL         
+        </where>
+        ORDER BY
+            PRDGRBR ASC
+    </select>
+    
+    <select id="selectTheme" resultType="String">
+        SELECT
+            DISTINCT PRDGRTM
+        FROM
+            PRODUCTGROUPINFO
+        <where>
+            <include refid="exhibitionListCondition" />
+            AND PRDGRTM IS NOT NULL         
+        </where>
+        ORDER BY
+            PRDGRTM ASC
+    </select>
+
+
+</mapper>

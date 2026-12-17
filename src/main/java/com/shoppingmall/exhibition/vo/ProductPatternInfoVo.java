@@ -1,11 +1,18 @@
 package com.shoppingmall.exhibition.vo;
 
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
 public class ProductPatternInfoVo { // 상단상품패턴정보
 	
 	private int prdptIdx; // 상품패턴키
 	private int prdgrIdx; // 상품그룹키
 	private String prdptType; // 패턴타입
+	
+	@NotBlank(message = "패턴순서를 입력하세요.")
+	@Min(value = 1, message = "패턴순서는 1 이상이어야 합니다.")
 	private String prdptSort; // 패턴순서
+	
 	private String prdptView; // 전시여부
 	
 	public int getPrdptIdx() {

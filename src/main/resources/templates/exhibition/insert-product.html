@@ -9,7 +9,6 @@
 	<h1><br />상품 등록</h1>
 
 	<form th:action="@{/admin/insert-product}" th:object="${productInfoVo}" method="post">
-		<p th:if="${msg}" th:text="${msg}"></p>
 		<table>
 			<tr><!--헤더-->
 				<th></th>

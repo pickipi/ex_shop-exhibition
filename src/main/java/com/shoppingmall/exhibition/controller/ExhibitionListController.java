@@ -1,0 +1,62 @@
+package com.shoppingmall.exhibition.controller;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.server.ResponseStatusException;
+
+import com.shoppingmall.exhibition.service.ExhibitionListService;
+import com.shoppingmall.exhibition.vo.ExhibitionListVO;
+
+import lombok.RequiredArgsConstructor;
+
+@Controller
+@RequiredArgsConstructor
+public class ExhibitionListController {
+	private final ExhibitionListService service;
+
+	@GetMapping("/exhibitions")
+	public String exhibitionListPage(Model model) {
+
+		model.addAttribute("brands", service.selectBrands());
+		model.addAttribute("themes", service.selectTheme());
+
+		return "exhibition-list";
+	}
+
+	@GetMapping("/api/exhibitions")
+	@ResponseBody
+	public Map<String, Object> selectExhibitionList(@RequestParam(value = "brand", required = false) String brand,
+			@RequestParam(value = "theme", required = false) String theme,
+			@RequestParam(value = "page", defaultValue = "1") int page) {
+
+		if (page < 1) {
+			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "페이지는 1 이상이어야 합니다.");
+		}
+
+		final int size = 5;
+
+		List<ExhibitionListVO> exhibitions = service.selectExhibitionList(brand, theme, page, size);
+
+		int totalCount = service.countExhibitionsList(brand, theme);
+
+		int totalPages = (int) Math.ceil((double) totalCount / size);
+
+		Map<String, Object> result = new HashMap<>();
+
+		result.put("items", exhibitions);
+		result.put("totalCount", totalCount);
+		result.put("totalPages", totalPages);
+		result.put("currentPage", page);
+		result.put("size", size);
+
+		return result;
+	}
+}

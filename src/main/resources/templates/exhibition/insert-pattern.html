@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>기획전 상단 패턴 등록</title>
+<style>
+	.list {
+		border-collapse: collapse;   /* 표에만 의미 있음 */
+	}
+	.list th, .list td {
+		border: 1px solid black;
+		padding: 4px 8px;
+	}
+</style>
+</head>
+<body>
+<p th:if="${msg}" th:text="${msg}"></p>
+<a th:href="@{/admin/insert-productgroup}">기획전 등록</a>
+
+<!--패턴 추가-->
+<div style="border: 1px solid black;">
+	<h1>패턴 추가</h1>
+
+	<p th:if="${#lists.isEmpty(groups)}">등록된 기획전이 없습니다. 기획전을 먼저 등록하세요.</p>
+
+	<form th:unless="${#lists.isEmpty(groups)}"
+		  th:action="@{/admin/insert-pattern}" th:object="${productPatternInfoVo}" method="post">
+		<table>
+			<tr>
+				<td style="font-weight:bold;">기획전명 </td>
+				<td>
+					<!-- 기획전을 바꾸면 그 기획전의 패턴 리스트로 다시 조회 (onChange) -->
+					<select name="prdgrIdx" required
+							onchange="location.href='?prdgrIdx=' + this.value">
+						<option value="">-- 기획전 선택 --</option>
+						<option th:each="g : ${groups}" th:value="${g.prdgrIdx}" th:text="${g.prdgrName}"
+								th:selected="${g.prdgrIdx == productPatternInfoVo.prdgrIdx}"></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">패턴타입 </td>
+				<td>
+					<select th:field="*{prdptType}">
+						<option th:each="t : ${patternTypes}" th:value="${t.key}" th:text="${t.value}"></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">패턴순서 </td>
+				<td>
+					<input type="number" min="1" th:field="*{prdptSort}" required />
+					<span th:errors="*{prdptSort}" style="color:red;"></span> <!--패턴 순서 범위 검증 처리-->	
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">패턴전시여부 </td>
+				<td><input type="checkbox" th:field="*{prdptView}" value="Y" /></td>
+			</tr>
+		</table>
+		<button type="submit">추가</button>
+	</form>
+</div>
+
+<!--패턴 리스트 (선택한 기획전)-->
+<div style="border: 1px solid black; margin-top: 10px;" th:if="${selectedGroup}">
+	<h1>패턴 리스트</h1>
+	<table class="list">
+		<tr>
+			<th>기획전명</th>
+			<th>패턴타입</th>
+			<th>패턴순서</th>
+			<th>전시여부</th>
+		</tr>
+		<tr th:if="${#lists.isEmpty(patterns)}">
+			<td colspan="4">등록된 패턴이 없습니다.</td>
+		</tr>
+		<tr th:each="p : ${patterns}">
+			<td th:text="${selectedGroup.prdgrName}">기획전명</td>
+			<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
+			<td th:text="${p.prdptSort}">순서</td>
+			<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
+		</tr>
+	</table>
+</div>
+</body>
+</html>

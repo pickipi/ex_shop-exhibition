@@ -1,0 +1,70 @@
+package com.shoppingmall.exhibition.controller;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+
+import com.shoppingmall.exhibition.service.ProductGroupInfoService;
+import com.shoppingmall.exhibition.service.ProductPatternInfoService;
+import com.shoppingmall.exhibition.vo.ProductPatternInfoVo;
+
+@Controller
+public class ProductPatternController {
+	@Autowired
+	ProductGroupInfoService prdgrService;
+
+	@Autowired
+	ProductPatternInfoService prdptService;
+
+	// 패턴타입 (값 : 화면 표시명)
+	@ModelAttribute("patternTypes")
+	public Map<String, String> patternTypes() {
+		Map<String, String> types = new LinkedHashMap<>(); // 넣은 순서대로 select에 조회 (순서보장)
+		types.put("img1", "2단 이미지");
+		types.put("img2", "4단 이미지");
+		types.put("text", "텍스트");
+		types.put("movie", "동영상");
+		return types;
+	}
+
+	// 패턴 등록 화면 (GET)
+	@RequestMapping(value = "/admin/insert-pattern", method = RequestMethod.GET)
+	public String insertPatternForm(@RequestParam(value = "prdgrIdx", required = false) Integer prdgrIdx,
+									Model model) throws Exception { // null검사를 위해 Integer타입
+
+		ProductPatternInfoVo prdptVo = new ProductPatternInfoVo();
+		prdptVo.setPrdptView("Y"); // 전시여부 기본값 = 전시
+
+		if(prdgrIdx != null) {
+			prdptVo.setPrdgrIdx(prdgrIdx); // select에서 해당 기획전이 선택된 상태로
+			model.addAttribute("selectedGroup", prdgrService.selectProductGroup(prdgrIdx));
+			model.addAttribute("patterns", prdptService.selectPatternListByGroup(prdgrIdx));
+		}
+
+		model.addAttribute("groups", prdgrService.selectProductGroupList());
+		model.addAttribute("productPatternInfoVo", prdptVo);
+
+		return "exhibition/insert-pattern";
+	}
+
+	// 패턴 추가 (POST) - 등록 후 같은 기획전 화면으로 돌아가 리스트에 바로 보이게
+	@RequestMapping(value = "/admin/insert-pattern", method = RequestMethod.POST)
+	public String insertPattern(ProductPatternInfoVo prdptVo,
+								RedirectAttributes redirectAttributes) throws Exception {
+
+		if(prdptVo.getPrdptView() == null) prdptVo.setPrdptView("N");
+
+		prdptService.insertProductPattern(prdptVo);
+		redirectAttributes.addFlashAttribute("msg", "패턴이 추가되었습니다.");
+
+		return "redirect:/admin/insert-pattern?prdgrIdx=" + prdptVo.getPrdgrIdx();
+	}
+}

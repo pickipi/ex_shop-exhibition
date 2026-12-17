@@ -1,11 +1,15 @@
 package com.shoppingmall.exhibition.service;
 
-import com.shoppingmall.exhibition.vo.ProductGroupInfoVo;
+import java.util.List;
+
 import com.shoppingmall.exhibition.vo.ProductPatternInfoVo;
 
 public interface ProductPatternInfoService {
 	
 	// 패턴 등록
-	public int insertProductPattern(ProductPatternInfoVo productPatternInfoVo, ProductGroupInfoVo productGroupInfoVo) throws Exception;
+	public int insertProductPattern(ProductPatternInfoVo productPatternInfoVo) throws Exception;
+	
+	// 기획전별 패턴 목록
+	public List<ProductPatternInfoVo> selectPatternListByGroup(int prdgrIdx) throws Exception;
 
 }

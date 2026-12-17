@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>기획전 등록 페이지</title>
+</head>
+<style>
+	div, tr, td {
+		border: 2px solid black;
+	}
+	td {
+		padding: 5px 0px 5px 10px;
+	}
+	input {
+		font-weight: bold;
+	}
+	form {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	table {
+		width: 50%;
+		max-width: 600px;
+		border-collapse: collapse;
+	}
+	button {
+		display: block;
+		padding: 0px 20px;
+		margin: 20px auto;
+	}
+</style>
+<body>
+<div>
+	<h2 style="text-align:center;">기획전 등록</h2>
+
+	<form th:action="@{/admin/insert-productgroup}" th:object="${productGroupInfoVo}" method="post">
+		<table>
+			<tr>
+				<td style="font-weight:bold;">기획전명 </td>
+				<td><input type="text" th:field="*{prdgrName}" /></td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">기획전브랜드 </td>
+				<td>
+					<select th:field="*{prdgrBr}">
+					    <option th:each="br : ${brands}" th:value="${br}" th:text="${br}"></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">기획전테마 </td>
+				<td>
+					<select th:field="*{prdgrTm}">
+					    <option th:each="tm : ${themes}" th:value="${tm}" th:text="${tm}"></option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">기획전이미지 </td>
+				<td><input type="text" th:field="*{prdgrImg}" placeholder="없음" /></td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">기획전전시기간 </td>
+				<td><input type="date" th:field="*{prdgrPrriod}" /></td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">상품할인율 </td>
+				<td><input type="number" min="0" max="100" th:field="*{prdgrSale}" /><span>%</span></td>
+			</tr>
+			<tr>
+				<td style="font-weight:bold;">기획전전시여부 </td>
+				<td><input type="checkbox" th:field="*{prdgrView}" value="Y"/></td>
+			</tr>
+		</table>
+		<button type="submit">저장</button>
+	</form>
+</div>
+</body>
+</html>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="productGroup">
+<mapper namespace="com.shoppingmall.exhibition.mapper.ProductGroupInfoMapper">
 
 	<!--TABLE : PRODUCT-GROUP-INFO -->
 	<resultMap type="com.shoppingmall.exhibition.vo.ProductGroupInfoVo" id="productGroupInfoMap">
@@ -24,10 +24,23 @@
 	
 	<!--Query-->
 	
+	<!--SELECT-->
+	<select id="selectProductGroupList" resultMap="productGroupInfoMap">
+		SELECT *
+		FROM PRODUCTGROUPINFO
+		ORDER BY PRDGRIDX DESC
+	</select>
+	
+	<select id="selectProductGroup" parameterType="int" resultMap="productGroupInfoMap">
+		SELECT *
+		FROM PRODUCTGROUPINFO
+		WHERE PRDGRIDX = #{prdgrIdx}
+	</select>
+	
 	<!--INSERT-->
-	<insert id="insertProductGroup" parameterType="com.shoppingmall.exhibition.vo.ProductInfoGroupVo">
+	<insert id="insertProductGroup" parameterType="com.shoppingmall.exhibition.vo.ProductGroupInfoVo">
 		<selectKey keyProperty="prdgrIdx" resultType="integer" order="BEFORE">
-			SELECT NVL(MAX(PRDGRIDX)), 0) + 1
+			SELECT NVL(MAX(PRDGRIDX), 0) + 1
 			FROM PRODUCTGROUPINFO
 		</selectKey>
 		INSERT INTO

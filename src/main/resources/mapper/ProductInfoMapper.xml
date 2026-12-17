@@ -32,7 +32,7 @@
 	<!--INSERT-->
 	<insert id="insertProduct" parameterType="com.shoppingmall.exhibition.vo.ProductInfoVo">
 		<selectKey keyProperty="prdIdx" resultType="integer" order="BEFORE">
-			SELECT NVL(MAX(PRDIDX)), 0) + 1
+			SELECT NVL(MAX(PRDIDX), 0) + 1
 			FROM PRODUCTINFO
 		</selectKey>
 		INSERT INTO

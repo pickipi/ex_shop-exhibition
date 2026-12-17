@@ -90,3 +90,39 @@
 #pagination button.active {
 	font-weight: 700;
 }
+
+#error-container:not(:empty) {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 40vh;
+	gap: 16px;
+}
+
+#error-container h1 {
+	font-size: 32px;
+	font-weight: 600;
+	color: #222;
+	margin: 0;
+	text-align: center;
+}
+
+#error-container h3 {
+	font-size: 16px;
+	font-weight: 400;
+	color: #777;
+	margin: 0;
+	text-align: center;
+}
+
+#error-container button {
+	background-color: #222;
+	color: white;
+	border: none;
+	padding: 14px 28px;
+	font-size: 14px;
+	font-weight: 500;
+	cursor: pointer;
+	margin-top: 16px;
+}

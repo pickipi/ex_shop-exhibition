@@ -3,7 +3,9 @@ async function loadExhibitions(params) {
         const response = await fetch("/api/exhibitions?" + params)
 
         if (!response.ok) {
-            throw new Error("기획전 조회 실패: " + response.status)
+            const error = new Error("기획전 조회 실패")
+            error.status = response.status
+            throw error
         }
 
         const data = await response.json();
@@ -16,12 +18,45 @@ async function loadExhibitions(params) {
             top: 0,
             behavior: "instant"
         })
-    }
-
+    }	
     catch (error) {
-        console.log(error)
-        alert("기획전을 불러오지 못했습니다.")
+
+        switch (error.status) {
+            case 400:
+                title = "잘못된 요청입니다."
+                renderExhibitionError(title)
+                break;
+
+            case 404:
+                title = "요청한 페이지를 찾을 수 없습니다."
+                renderExhibitionError(title)
+                break;
+
+            case 500:
+                title = "서버에서 오류가 발생했습니다."
+                renderExhibitionError(title)
+                break;
+        }
     }
+}
+
+function renderExhibitionError(title) {
+    const list = document.getElementById("error-container")
+    const errorHeadMsag = document.createElement("h1")
+    errorHeadMsag.textContent = title
+    const errorMsg = document.createElement("h3")
+    errorMsg.textContent = "기획전을 불러오지 못했습니다."
+
+    list.appendChild(errorHeadMsag)
+    list.appendChild(errorMsg)
+
+    const backBtn = document.createElement("button")
+
+    backBtn.textContent = "기획전 목록으로 돌아가기"
+
+    backBtn.addEventListener("click", () => window.location.href = "/exhibitions")
+
+    list.appendChild(backBtn)
 }
 
 function changePage(page = 1) {

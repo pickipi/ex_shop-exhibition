@@ -78,8 +78,8 @@ function renderPagination(currentPage, totalPages) {
     const endPage = Math.min(startPage + pageGroupSize - 1, totalPages)
 
     if (startPage > 1) {
-        createPageButton("<<", 1, false, pagination)
-        createPageButton("<", startPage - 1, false, pagination)
+        createPageButton("❮❮", 1, false, pagination)
+        createPageButton("❮", startPage - 1, false, pagination)
     }
 
     for (let i = startPage;i <= endPage;i++) {
@@ -87,8 +87,8 @@ function renderPagination(currentPage, totalPages) {
     }
 
     if (endPage < totalPages) {
-        createPageButton(">", endPage + 1, false, pagination)
-        createPageButton(">>", totalPages, false, pagination)
+        createPageButton("❯", endPage + 1, false, pagination)
+        createPageButton("❯❯", totalPages, false, pagination)
     }
 
 }

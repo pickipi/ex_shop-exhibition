@@ -3,21 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <title>기획전</title>
+<link rel="stylesheet" th:href="@{/css/exhibitions-list.css}">
 </head>
 <body>
-    <h1 th:text="'기확전'">기획전</h1>
-    <div class="filter-area">
-        <select id="brand" name="brand">
-            <option value="">모든 브랜드</option>
-            <option th:each="brand : ${brands}" th:value="${brand}" th:text="${brand}"></option>
-        </select>
-        <select id="theme" name="theme">
-            <option value="">모든 테마</option>
-            <option th:each="theme : ${themes}" th:value="${theme}" th:text="${theme}"></option>
-        </select>
+    <div class="exhibition-container">    
+        <h1>기획전</h1>
+        <div class="filter-area">
+            <select id="brand" name="brand">
+                <option value="">모든 브랜드</option>
+                <option th:each="brand : ${brands}" th:value="${brand}" th:text="${brand}"></option>
+            </select>
+            <select id="theme" name="theme">
+                <option value="">모든 테마</option>
+                <option th:each="theme : ${themes}" th:value="${theme}" th:text="${theme}"></option>
+            </select>
+        </div>
+        <div id="exhibition-list"></div>
+        <div id="pagination"></div>
     </div>
-    <div id="exhibition-list"></div>
-    <div id="pagination"></div>
 <script th:src="@{/js/exhibition-list.js}"></script>
 </body>
 </html>

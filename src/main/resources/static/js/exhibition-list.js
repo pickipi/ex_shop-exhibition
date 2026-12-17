@@ -77,7 +77,10 @@ function renderExhibitions(items) {
     list.innerHTML = ""
 
     if (items.length === 0) {
-        list.textContent = "선택된 필터에 해당하는 기획전이 없습니다."
+		const emptyMsg = document.createElement("p")
+		emptyMsg.className ="exhibition-empty"
+        emptyMsg.textContent = "선택된 필터에 해당하는 기획전이 없습니다."
+		list.appendChild(emptyMsg)
         return
     }
 

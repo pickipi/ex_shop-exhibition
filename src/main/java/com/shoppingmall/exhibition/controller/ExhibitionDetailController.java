@@ -31,6 +31,6 @@ public class ExhibitionDetailController {
 		model.addAttribute("exhibitionPatterns", service.selectExhibitionPatterns(prdgrIdx));
 		model.addAttribute("exhibitionProducts", service.selectExhibitionProducts(prdgrIdx));
 
-		return "exhibitions-detail";
+		return "exhibition-detail";
 	}
 }

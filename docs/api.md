@@ -1,28 +1,86 @@
-# API 명세 (FE ↔ BE 약속)
+# 화면·요청 명세 (FE ↔ BE 약속)
 
-> 기능을 만들기 **전에** 여기 먼저 적고 합의한다. FE는 API 완성 전엔 아래 예시 JSON으로 화면을 먼저 만든다.
+> 서버에서 Thymeleaf로 화면을 그리는 방식. JSON API 아님.
+> 기능을 만들기 **전에** 여기 먼저 적고 합의한다. 바뀌면 PR에 같이 반영한다.
 
-## 공통
-- 화면 URL: 사용자 `/exhibitions`, `/exhibitions/{id}` / 관리자 `/admin/exhibitions`, `/admin/exhibitions/new`
-- API URL: 사용자 `/api/...`, 관리자 `/api/admin/...`
-- 응답 형식 (합의 필요)
-  ```json
-  { "success": true, "data": {}, "message": null }
-  ```
-
-## 사용자
-| 기능 | 메서드 | URL | 상태 |
-|---|---|---|---|
-| 기획전 목록 | GET | `/api/exhibitions` | 미정 |
-| 기획전 상세 (+상품 목록) | GET | `/api/exhibitions/{id}` | 미정 |
+## 공통 규칙
+- 전시여부(`*View`)는 `Y`/`N`. 체크박스 해제 시 값이 안 넘어오므로 서버에서 `N`으로 저장
+- 등록·삭제(POST) 처리 후에는 redirect(PRG). 결과 문구는 flash 속성 `msg`
+- HTML 폼은 GET/POST만 사용 (삭제도 POST + 별도 URL)
+- 브랜드·테마·패턴타입 select 값은 Controller에 직접 작성 (CODE/COMCODE 미사용)
 
 ## 관리자
-| 기능 | 메서드 | URL | 상태 |
-|---|---|---|---|
-| 기획전 목록 | GET | `/api/admin/exhibitions` | 미정 |
-| 기획전 등록 | POST | `/api/admin/exhibitions` | 미정 |
-| 기획전 수정 | PUT | `/api/admin/exhibitions/{id}` | 미정 |
-| 기획전 삭제 | DELETE | `/api/admin/exhibitions/{id}` | 미정 |
-| 기획전-상품 연결 | POST | `/api/admin/exhibitions/{id}/products` | 미정 |
+| 기능 | 메서드 | URL | 결과 | 상태 |
+|---|---|---|---|---|
+| 상품 등록 화면 | GET | `/admin/insert-product` | `exhibition/insert-product` | 완료 |
+| 상품 등록 | POST | `/admin/insert-product` | redirect `/admin/product-list` | 완료 |
+| 상품 목록 | GET | `/admin/product-list` | `exhibition/product-list` | 완료 |
+| 기획전 등록 화면 | GET | `/admin/insert-productgroup` | `exhibition/insert-productgroup` | 완료 |
+| 기획전 등록 | POST | `/admin/insert-productgroup` | redirect `/admin/insert-pattern?prdgrIdx={새 번호}` | 완료 |
+| 패턴 등록 화면 | GET | `/admin/insert-pattern?prdgrIdx=` | `exhibition/insert-pattern` | 완료 |
+| 패턴 추가 | POST | `/admin/insert-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 완료 |
+| 패턴 삭제 | POST | `/admin/delete-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 작업 중 (#19) |
+| 패턴 상세 | | | | 예정 |
+| 기획전 상품 등록 (p.4) | | | | 예정 |
 
-<!-- 각 API 상세(요청 파라미터, 요청/응답 JSON 예시)는 아래에 하나씩 추가 -->
+## 사용자
+| 기능 | 메서드 | URL | 결과 | 상태 |
+|---|---|---|---|---|
+| 기획전 목록 | GET | 미정 | | 미정 |
+| 기획전 상세 (상단 패턴 + 하단 상품) | GET | 미정 | | 미정 |
+
+---
+
+## 상세
+
+### 상품 등록 `POST /admin/insert-product`
+| input name | 값 | 검증 |
+|---|---|---|
+| prdView | `Y` (해제 시 미전송) | |
+| prdBr | 브랜드 영문 코드 (예: `BEANPOLE`) | |
+| prdCtgr | 카테고리 | |
+| prdName | 상품명 | 필수 |
+| prdPrc | 가격 (숫자) | 필수, 숫자만 |
+
+- 상품 목록 화면 model: `products` (List&lt;ProductInfoVo&gt;), `msg`
+
+### 기획전 등록 `GET/POST /admin/insert-productgroup`
+- GET model: `productGroupInfoVo`(prdgrView=`Y` 기본), `brands`(List&lt;String&gt;), `themes`(List&lt;String&gt;)
+
+| input name | 값 | 검증 |
+|---|---|---|
+| prdgrName | 기획전명 | 필수 |
+| prdgrBr | `ADIDAS` / `ARC'TERYX` / `BEANPOLE` / `BLACKYAK` / `NIKE` | |
+| prdgrTm | `NEW ARRIVAL` / `26FW NEW` / `OUTLET` / `BLACKFRIDAY` / `SUPER WEEK` | |
+| prdgrImg | 이미지 경로 (업로드 미구현) | |
+| prdgrPrriod | `yyyy-MM-dd` | |
+| prdgrSale | 할인율 | 필수, 0~100 |
+| prdgrView | `Y` (해제 시 `N`) | |
+
+### 패턴 등록 화면 `GET /admin/insert-pattern`
+| 파라미터 | 필수 | 설명 |
+|---|---|---|
+| prdgrIdx | X | 있으면 그 기획전 선택 + 패턴 리스트 표시 |
+
+| model | 타입 | 설명 |
+|---|---|---|
+| groups | List&lt;ProductGroupInfoVo&gt; | 기획전 select (최근 등록순) |
+| productPatternInfoVo | ProductPatternInfoVo | 추가 폼 기본값 (prdptView=`Y`) |
+| patternTypes | Map&lt;String,String&gt; | `img1`=2단 이미지, `img2`=4단 이미지, `text`=텍스트, `movie`=동영상 |
+| selectedGroup | ProductGroupInfoVo | prdgrIdx 있을 때만 |
+| patterns | List&lt;ProductPatternInfoVo&gt; | prdgrIdx 있을 때만, 패턴순서(숫자) 오름차순 |
+| msg | String | flash |
+
+### 패턴 추가 `POST /admin/insert-pattern`
+| input name | 값 | 검증 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 | 필수 |
+| prdptType | `img1` / `img2` / `text` / `movie` | |
+| prdptSort | 패턴순서 | 필수, 1 이상 |
+| prdptView | `Y` (해제 시 `N`) | |
+
+### 패턴 삭제 `POST /admin/delete-pattern` (작업 중)
+| input name | 값 | 설명 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 삭제 후 돌아갈 기획전 |
+| prdptIdxList | 패턴 번호 (체크박스, 여러 개) | 체크 안 하면 "삭제할 패턴을 선택하세요." |

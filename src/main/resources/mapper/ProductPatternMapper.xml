@@ -57,4 +57,14 @@
 		,#{prdptView}
 		)
 	</insert>
+	
+	<!--DELETE-->
+	<delete id="deleteProductPatterns">
+		DELETE FROM PRODUCTPATTERNINFO
+		WHERE PRDGRIDX = #{prdgrIdx}
+		AND PRDPTIDX IN
+			<foreach collection="prdptIdxList" item="prdptIdx" open="(" separator="," close=")">
+				#{prdptIdx}
+			</foreach>
+	</delete>
 </mapper>

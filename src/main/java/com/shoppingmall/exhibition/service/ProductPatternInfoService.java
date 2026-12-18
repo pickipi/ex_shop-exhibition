@@ -12,4 +12,6 @@ public interface ProductPatternInfoService {
 	// 기획전별 패턴 목록
 	public List<ProductPatternInfoVo> selectPatternListByGroup(int prdgrIdx) throws Exception;
 
+	// 패턴 삭제
+	public int deleteProductPatterns(int prdgrIdx, List<Integer> prdptIdxList) throws Exception;
 }

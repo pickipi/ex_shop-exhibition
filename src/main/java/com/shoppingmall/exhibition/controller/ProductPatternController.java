@@ -1,8 +1,11 @@
 package com.shoppingmall.exhibition.controller;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -23,7 +26,7 @@ public class ProductPatternController {
 
 	@Autowired
 	ProductPatternInfoService prdptService;
-
+	
 	// 패턴타입 (값 : 화면 표시명)
 	@ModelAttribute("patternTypes")
 	public Map<String, String> patternTypes() {
@@ -66,5 +69,22 @@ public class ProductPatternController {
 		redirectAttributes.addFlashAttribute("msg", "패턴이 추가되었습니다.");
 
 		return "redirect:/admin/insert-pattern?prdgrIdx=" + prdptVo.getPrdgrIdx();
+	}
+	
+	// 패턴 삭제 (POST)
+	@RequestMapping(value = "/admin/delete-pattern", method = RequestMethod.POST)
+	public String deletePattern(@RequestParam("prdgrIdx") int prdgrIdx,
+								@RequestParam(value = "prdptIdxList", required = false) List<Integer> prdptIdxList,
+								RedirectAttributes redirectAttributes) throws Exception{
+		
+		if(prdptIdxList == null || prdptIdxList.isEmpty()) {
+			redirectAttributes.addFlashAttribute("msg", "삭제할 패턴을 선택하세요.");
+			return "redirect:/admin/insert-pattern?prdgrIdx=" + prdgrIdx;
+		}
+		
+		int count = prdptService.deleteProductPatterns(prdgrIdx, prdptIdxList);
+		redirectAttributes.addFlashAttribute("msg", count + "개의 패턴이 삭제되었습니다.");
+		
+		return "redirect:/admin/insert-pattern?prdgrIdx=" + prdgrIdx;
 	}
 }

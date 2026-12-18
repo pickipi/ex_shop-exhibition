@@ -6,7 +6,7 @@
 
 <mapper namespace="com.shoppingmall.exhibition.mapper.ExhibitionListMapper">
 
-    <resultMap type="com.shoppingmall.exhibition.vo.ExhibitionListVO" id="exhibitionListVo">
+    <resultMap type="com.shoppingmall.exhibition.vo.ExhibitionListVo" id="exhibitionListVo">
         <id property="id" column="PRDGRIDX" />
         <result property="name" column="PRDGRNAME" />
         <result property="image" column="PRDGRIMG" />

@@ -6,7 +6,7 @@ import org.springframework.stereotype.Service;
 
 import com.shoppingmall.exhibition.mapper.ExhibitionListMapper;
 import com.shoppingmall.exhibition.service.ExhibitionListService;
-import com.shoppingmall.exhibition.vo.ExhibitionListVO;
+import com.shoppingmall.exhibition.vo.ExhibitionListVo;
 
 import lombok.RequiredArgsConstructor;
 
@@ -16,10 +16,10 @@ public class ExhibitionListServiceImpl implements ExhibitionListService {
 
 	private final ExhibitionListMapper mapper;
 
-	public List<ExhibitionListVO> selectExhibitionList(String brand, String theme, int page, int size) {
+	public List<ExhibitionListVo> selectExhibitionList(String brand, String theme, int page, int size) {
 
 		int offset = (page - 1) * size;
-		List<ExhibitionListVO> exhibitionList = mapper.selectExhibitionList(brand, theme, offset, size);
+		List<ExhibitionListVo> exhibitionList = mapper.selectExhibitionList(brand, theme, offset, size);
 
 		return exhibitionList;
 	}

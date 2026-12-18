@@ -36,6 +36,8 @@
 						<option th:each="g : ${groups}" th:value="${g.prdgrIdx}" th:text="${g.prdgrName}"
 								th:selected="${g.prdgrIdx == productPatternInfoVo.prdgrIdx}"></option>
 					</select>
+					<!--서버검증을 위한 에러처리-->
+					<span th:errors="*{prdgrIdx}" style="color:red;"></span>
 				</td>
 			</tr>
 			<tr>
@@ -44,6 +46,8 @@
 					<select th:field="*{prdptType}">
 						<option th:each="t : ${patternTypes}" th:value="${t.key}" th:text="${t.value}"></option>
 					</select>
+					<!--서버검증을 위한 에러처리-->
+					<span th:errors="*{prdptType}" style="color:red;"></span>
 				</td>
 			</tr>
 			<tr>

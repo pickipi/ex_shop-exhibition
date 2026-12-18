@@ -2,11 +2,18 @@ package com.shoppingmall.exhibition.vo;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
 public class ProductPatternInfoVo { // 상단상품패턴정보
 	
 	private int prdptIdx; // 상품패턴키
-	private int prdgrIdx; // 상품그룹키
+	
+	@NotNull(message = "기획전을 선택하세요.")
+	private Integer prdgrIdx; // 상품그룹키
+	
+	@NotNull(message = "패턴타입을 선택하세요.")
+	@Pattern(regexp = "img1|img2|text|movie", message="패턴타입을 선택하세요.")
 	private String prdptType; // 패턴타입
 	
 	@NotBlank(message = "패턴순서를 입력하세요.")

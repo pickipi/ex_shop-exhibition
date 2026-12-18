@@ -1,6 +1,6 @@
 # 화면·요청 명세 (FE ↔ BE 약속)
 
-> 서버에서 Thymeleaf로 화면을 그리는 방식. JSON API 아님.
+> 화면은 서버에서 Thymeleaf로 그린다. 단, 사용자 기획전 목록 데이터는 JSON API로 조회한다.
 > 기능을 만들기 **전에** 여기 먼저 적고 합의한다. 바뀌면 PR에 같이 반영한다.
 
 ## 공통 규칙
@@ -19,14 +19,15 @@
 | 기획전 등록 | POST | `/admin/insert-productgroup` | redirect `/admin/insert-pattern?prdgrIdx={새 번호}` | 완료 |
 | 패턴 등록 화면 | GET | `/admin/insert-pattern?prdgrIdx=` | `exhibition/insert-pattern` | 완료 |
 | 패턴 추가 | POST | `/admin/insert-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 완료 |
-| 패턴 삭제 | POST | `/admin/delete-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 작업 중 (#19) |
+| 패턴 삭제 | POST | `/admin/delete-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 완료 |
 | 패턴 상세 | | | | 예정 |
 | 기획전 상품 등록 (p.4) | | | | 예정 |
 
 ## 사용자
 | 기능 | 메서드 | URL | 결과 | 상태 |
 |---|---|---|---|---|
-| 기획전 목록 | GET | 미정 | | 미정 |
+| 기획전 목록 화면 | GET | `/exhibitions` | `exhibition-list` | 완료 |
+| 기획전 목록 데이터 | GET | `/api/exhibitions?brand=&theme=&page=` | JSON | 완료 |
 | 기획전 상세 (상단 패턴 + 하단 상품) | GET | 미정 | | 미정 |
 
 ---
@@ -75,11 +76,11 @@
 | input name | 값 | 검증 |
 |---|---|---|
 | prdgrIdx | 기획전 번호 | 필수 |
-| prdptType | `img1` / `img2` / `text` / `movie` | |
-| prdptSort | 패턴순서 | 필수, 1 이상 |
+| prdptType | `img1` / `img2` / `text` / `movie` | 필수, 4개 값만 |
+| prdptSort | 패턴순서 | 필수, 1 이상의 정수 |
 | prdptView | `Y` (해제 시 `N`) | |
 
-### 패턴 삭제 `POST /admin/delete-pattern` (작업 중)
+### 패턴 삭제 `POST /admin/delete-pattern`
 | input name | 값 | 설명 |
 |---|---|---|
 | prdgrIdx | 기획전 번호 (hidden) | 삭제 후 돌아갈 기획전 |

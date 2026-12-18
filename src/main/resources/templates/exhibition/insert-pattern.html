@@ -65,23 +65,32 @@
 <!--패턴 리스트 (선택한 기획전)-->
 <div style="border: 1px solid black; margin-top: 10px;" th:if="${selectedGroup}">
 	<h1>패턴 리스트</h1>
-	<table class="list">
-		<tr>
-			<th>기획전명</th>
-			<th>패턴타입</th>
-			<th>패턴순서</th>
-			<th>전시여부</th>
-		</tr>
-		<tr th:if="${#lists.isEmpty(patterns)}">
-			<td colspan="4">등록된 패턴이 없습니다.</td>
-		</tr>
-		<tr th:each="p : ${patterns}">
-			<td th:text="${selectedGroup.prdgrName}">기획전명</td>
-			<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
-			<td th:text="${p.prdptSort}">순서</td>
-			<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
-		</tr>
-	</table>
+	
+	<form th:action="@{/admin/delete-pattern}" method="post">
+		<!--삭제 후 같은 기획전으로 돌아가기-->
+		<!--selectedGroup = 컨트롤러 GET메서드의 model("selectedGroup")를 가리킴-->
+		<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}" /> 
+		<table class="list">
+			<tr>
+				<th></th>
+				<th>기획전명</th>
+				<th>패턴타입</th>
+				<th>패턴순서</th>
+				<th>전시여부</th>
+			</tr>
+			<tr th:if="${#lists.isEmpty(patterns)}">
+				<td colspan="5">등록된 패턴이 없습니다.</td>
+			</tr>
+			<tr th:each="p : ${patterns}">
+				<td><input type="checkbox" name="prdptIdxList" th:value="${p.prdptIdx}"/></td>
+				<td th:text="${selectedGroup.prdgrName}">기획전명</td>
+				<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
+				<td th:text="${p.prdptSort}">순서</td>
+				<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
+			</tr>
+		</table>
+		<button type="submit">삭제</button>
+	</form>
 </div>
 </body>
 </html>

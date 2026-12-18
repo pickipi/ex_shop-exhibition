@@ -66,7 +66,8 @@
 <div style="border: 1px solid black; margin-top: 10px;" th:if="${selectedGroup}">
 	<h1>패턴 리스트</h1>
 	
-	<form th:action="@{/admin/delete-pattern}" method="post">
+	<!--화면 검증 script(alert())-->
+	<form th:action="@{/admin/delete-pattern}" method="post" onsubmit="return checkDelete(this);">
 		<!--삭제 후 같은 기획전으로 돌아가기-->
 		<!--selectedGroup = 컨트롤러 GET메서드의 model("selectedGroup")를 가리킴-->
 		<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}" /> 
@@ -92,5 +93,16 @@
 		<button type="submit">삭제</button>
 	</form>
 </div>
+<script>
+	function checkDelete(form){
+		const count = form.querySelectorAll('input[name="prdptIdxList"]:checked').length;
+		
+		if(count == 0){
+			alert('삭제할 패턴을 선택하세요.');
+			return false;
+		}
+		return confirm(count + '개의 패턴을 삭제하시겠습니까?');
+	}
+</script>
 </body>
 </html>

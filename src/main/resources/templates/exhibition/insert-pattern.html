@@ -6,6 +6,7 @@
 <style>
 	.list {
 		border-collapse: collapse;   /* 표에만 의미 있음 */
+		margin-bottom: 20px;
 	}
 	.list th, .list td {
 		border: 1px solid black;
@@ -19,7 +20,7 @@
 
 <!--패턴 추가-->
 <div style="border: 1px solid black;">
-	<h1>패턴 추가</h1>
+	<h1>패턴 등록</h1>
 
 	<p th:if="${#lists.isEmpty(groups)}">등록된 기획전이 없습니다. 기획전을 먼저 등록하세요.</p>
 
@@ -70,6 +71,7 @@
 <div style="border: 1px solid black; margin-top: 10px;" th:if="${selectedGroup}">
 	<h1>패턴 리스트</h1>
 	
+	<button type="submit" style="margin-bottom: 10px;">삭제</button>
 	<!--화면 검증 script(alert())-->
 	<form th:action="@{/admin/delete-pattern}" method="post" onsubmit="return checkDelete(this);">
 		<!--삭제 후 같은 기획전으로 돌아가기-->
@@ -82,6 +84,7 @@
 				<th>패턴타입</th>
 				<th>패턴순서</th>
 				<th>전시여부</th>
+				<th>상세추가</th>
 			</tr>
 			<tr th:if="${#lists.isEmpty(patterns)}">
 				<td colspan="5">등록된 패턴이 없습니다.</td>
@@ -92,10 +95,45 @@
 				<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
 				<td th:text="${p.prdptSort}">순서</td>
 				<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
+				<td> <!--패턴상세 테이블 토글-->
+					<button type="button" id="togglePtDetail" onclick="toggleTable()">상세</button>
+				</td>
 			</tr>
 		</table>
-		<button type="submit">삭제</button>
 	</form>
+	
+	<form th:unless="${#lists.isEmpty(groups)}"
+		  th:action="@{/admin/insert-pattern}" th:object="${productPatternInfoVo}" method="post">
+  			<button id = "ptDetailBtn" type="submit" style="display:none; margin-bottom: 10px;" >추가</button>
+
+			<table class="list" id = "ptDetailTable" border="1" style="display: none; margin-top: 10px;">
+				<tr>
+					<th></th>
+					<th>패턴상세타입</th>
+					<th>패턴상세이미지</th>
+					<th>패턴상세텍스트</th>
+					<th>패턴상세동영상</th>
+					<th>패턴전시여부</th>
+				</tr>
+				<tr>
+					<td><input type="checkbox"/></td>
+					<td>
+						<select th:field="*{prdptType}">
+							<option th:each="t : ${patternTypes}" th:value="${t.key}" th:text="${t.value}"></option>
+						</select>
+					</td>
+					<td>선택된 파일 없음</td>
+					<td><input type="text" placeholder="패턴텍스트입력"/></td>
+					<td><input type="text" placeholder="패턴동영상url"/></td>
+					<td><input type="checkbox"/></td>
+				</tr>
+			</table>
+	  	</form>
+	  	
+	  	<form th:unless="${#lists.isEmpty(groups)}"
+		  th:action="@{/admin/delete-ptDetail}" th:object="${productPatternDetailVo}" method="post">
+ 			<button id = "ptDetailBtn" type="submit" style="display:none; margin-bottom: 10px;" >삭제</button>
+	  	</form>
 </div>
 <script>
 	function checkDelete(form){
@@ -106,6 +144,22 @@
 			return false;
 		}
 		return confirm(count + '개의 패턴을 삭제하시겠습니까?');
+	}
+	
+	function toggleTable(){
+		const table = document.getElementById("ptDetailTable");
+		const btn = document.getElementById("togglePtDetail");
+		const innerBtn = document.getElementById("ptDetailBtn");
+		
+		if(table.style.display === "none"){
+			table.style.display = "table";
+			innerBtn.style.display = "innerBtn";
+			btn.textContent = "닫기";
+		}else{
+			table.style.display = "none";
+			innerBtn.style.display = "none";
+			btn.textContent = "상세";
+		}
 	}
 </script>
 </body>

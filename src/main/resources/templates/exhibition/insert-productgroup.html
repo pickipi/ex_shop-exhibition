@@ -62,7 +62,12 @@
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">기획전전시기간 </td>
-				<td><input type="date" th:field="*{prdgrPrriod}" /></td>
+				<td>
+					<input type="date" th:field="*{prdgrStart}" required/> ~
+					<input type="date" th:field="*{prdgrEnd}" required/>
+					<span th:errors="*{prdgrStart}" style="color:red;"></span>
+					<span th:errors="*{prdgrEnd}" style="color:red;"></span>
+				</td>
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">상품할인율 </td>

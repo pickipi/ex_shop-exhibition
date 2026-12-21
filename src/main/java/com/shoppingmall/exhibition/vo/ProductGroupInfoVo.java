@@ -29,7 +29,7 @@ public class ProductGroupInfoVo { // 상품그룹
 	
 	@NotNull(message = "전시 종료일을 선택하세요.")
 	@DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-	private LocalDate prdgtEnd; // 전시 종료일 (화면 입력용)
+	private LocalDate prdgrEnd; // 전시 종료일 (화면 입력용)
 	
 	@NotBlank(message = "할인율을 입력하세요.")
 	@Min(value=0) @Max(value=100, message="할인율은 0~100사이로 입력해주세요.")
@@ -83,11 +83,11 @@ public class ProductGroupInfoVo { // 상품그룹
 	public void setPrdgrStart(LocalDate prdgrStart) {
 		this.prdgrStart = prdgrStart;
 	}
-	public LocalDate getPrdgtEnd() {
-		return prdgtEnd;
+	public LocalDate getPrdgrEnd() {
+		return prdgrEnd;
 	}
-	public void setPrdgtEnd(LocalDate prdgtEnd) {
-		this.prdgtEnd = prdgtEnd;
+	public void setPrdgrEnd(LocalDate prdgrEnd) {
+		this.prdgrEnd = prdgrEnd;
 	}
 	public String getPrdgrSale() {
 		return prdgrSale;

@@ -24,6 +24,8 @@ public class ProductGroupInfoServiceImpl implements ProductGroupInfoService{
 	@Transactional(rollbackFor = Exception.class)
 	public int insertProductGroup(ProductGroupInfoVo prdgrVo) throws Exception {
 		
+		prdgrVo.setPrdgrPrriod(prdgrVo.getPrdgrStart() + "~" + prdgrVo.getPrdgrEnd());
+		
 		int result = prdgrMapper.insertProductGroup(prdgrVo);
 		
 		if(result != 1) throw new IllegalStateException("기획전 등록 실패");

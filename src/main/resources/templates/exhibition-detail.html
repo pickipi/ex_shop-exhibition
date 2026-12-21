@@ -22,14 +22,14 @@
         
         <div class="exhibition-products">
             <div class="category-buttons">
-                <button class="category-button" type="button">전체</button>
+                <button class="category-button" type="button" data-category="all">전체</button>
             </div>
         
             <div class="product-cards">
                 <div class="product-card"
                      th:each="product : ${exhibitionProducts}"
                      th:data-category="${product.prdCtgr}">
-                     <img class="product-imgae" th:src="${product.prdImg}">
+                     <img class="product-image" th:src="${product.prdImg}">
                      <p class="product-brand" th:text="${product.prdBr}"></p>
                      <p class="product-name" th:text="${product.prdName}"></p>
                      <p class="product-price" th:text="${product.prdPrc}"></p>

@@ -54,7 +54,7 @@
 | prdgrBr | `ADIDAS` / `ARC'TERYX` / `BEANPOLE` / `BLACKYAK` / `NIKE` | |
 | prdgrTm | `NEW ARRIVAL` / `26FW NEW` / `OUTLET` / `BLACKFRIDAY` / `SUPER WEEK` | |
 | prdgrImg | 이미지 경로 (업로드 미구현) | |
-| prdgrPrriod | `yyyy-MM-dd` | |
+| prdgrPrriod | `yyyy-MM-dd~yyyy-MM-dd (prdgrStart~prdgrEnd)` | |
 | prdgrSale | 할인율 | 필수, 0~100 |
 | prdgrView | `Y` (해제 시 `N`) | |
 

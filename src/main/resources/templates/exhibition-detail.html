@@ -17,7 +17,14 @@
         </div>
 
         <div class="exhibition-patterns">
-            <div class="exhibition-pattern" th:each="pattern : ${exhibitionPatterns}"></div>
+            <div class="exhibition-pattern"
+                 th:each="pattern : ${exhibitionPatterns}">
+        
+                <p th:text="${pattern.pattern.prdptIdx}"></p>
+                <p th:text="${pattern.pattern.prdptSort}"></p>
+                <p th:text="${pattern.pattern.prdptType}"></p>
+        
+            </div>
         </div>
 
         <div class="exhibition-products">

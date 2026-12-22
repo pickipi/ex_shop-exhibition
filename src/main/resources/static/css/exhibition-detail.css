@@ -148,3 +148,11 @@
     color: #777;
     margin: 0;
 }
+
+.exhibition-pattern {
+    border: 1px solid #ddd;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+    text-align: center;
+}

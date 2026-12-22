@@ -22,7 +22,8 @@
         SELECT
             PRDPTIDX,
             PRDGRIDX,
-            PRDPTTYPE
+            PRDPTTYPE,
+            PRDPTSORT
         FROM    
             PRODUCTPATTERNINFO
         WHERE

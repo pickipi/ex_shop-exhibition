@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.shoppingmall.exhibition.mapper.ProductPatternDetailMapper;
 import com.shoppingmall.exhibition.mapper.ProductPatternInfoMapper;
 import com.shoppingmall.exhibition.service.ProductPatternInfoService;
 import com.shoppingmall.exhibition.vo.ProductPatternInfoVo;
@@ -17,6 +18,9 @@ public class ProductPatternInfoServiceImpl implements ProductPatternInfoService{
 
 	@Autowired
 	ProductPatternInfoMapper prdptMapper;
+	
+	@Autowired
+	ProductPatternDetailMapper ptDetailMapper;
 	
 	private static final Logger logger = LoggerFactory.getLogger(ProductPatternInfoServiceImpl.class);
 	
@@ -43,17 +47,23 @@ public class ProductPatternInfoServiceImpl implements ProductPatternInfoService{
 	public List<ProductPatternInfoVo> selectPatternListByGroup(int prdgrIdx) throws Exception {
 		return prdptMapper.selectPatternListByGroup(prdgrIdx);
 	}
-
+	
+	// 패턴 삭제
 	@Override
-	@Transactional(rollbackFor = Exception.class)
+	@Transactional(rollbackFor = Exception.class) // (상세 패턴 삭제 + 패턴 삭제)를 한 트랜잭션으로 (하나라도 실패시 롤백) 
 	public int deleteProductPatterns(int prdgrIdx, List<Integer> prdptIdxList) throws Exception {
-		// TODO: 패턴 상세 기능 구현 시 FK 제약에 따라 자식부터 삭제하도록 구현 (=패턴상세(PRODUCTPATTERNDETAIL)부터 삭제)
 		
+		// 1) 상세 패턴 먼저 삭제 (개수 검사는 X (ex.상세 패턴 0개))
+		int detailCount = ptDetailMapper.deletePtDetailsByPatterns(prdgrIdx, prdptIdxList);
+		
+		logger.info("{}번 기획전 패턴 {}의 상세 패턴 {}개 삭제", prdgrIdx, prdptIdxList, detailCount);
+		
+		// 2) 패턴 삭제
 		int result = prdptMapper.deleteProductPatterns(prdgrIdx, prdptIdxList);
-		int deleteCount = prdptIdxList.size();
+		int ptCount = prdptIdxList.size();
 		
 		// prdptIdxList.size() = 삭제할 패턴 순번이 담긴 크기만큼지워지지 않으면 예외 발생 
-		if(result != deleteCount) throw new IllegalStateException(deleteCount + "개의 패턴 삭제 실패");
+		if(result != ptCount) throw new IllegalStateException(ptCount + "개의 패턴 삭제 실패");
 		
 		logger.info("{}번 기획전의 패턴 삭제 : {} -> 성공", prdgrIdx, prdptIdxList);
 		

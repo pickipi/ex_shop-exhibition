@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shoppingmall.exhibition.mapper.ProductGroupProductMapper">
+
+	<!--TABLE : PRODUCT-GROUP-PRODUCT -->
+	<resultMap type="com.shoppingmall.exhibition.vo.ProductGroupProductVo" id="productGroupProductMap">
+		<result property="prdgrPrdIdx" column="PRDGRPRDIDX"/>
+		<result property="prdgrIdx" column="PRDGRIDX"/>
+		<result property="prdIdx" column="PRDIDX"/>
+		<result property="prdgrPrdView" column="PRDGRPRDVIEW"/>
+		<!--PRODUCTINFO : JOIN DATA-->
+		<result property="prdName" column="PRDNAME"></result>
+		<result property="prdPrc" column="PRDPRC"></result>
+	</resultMap>
+	
+	<!--QUERY-->
+	
+	<!--SELECT-->
+	<select id="selectGroupProducts" parameterType="int" resultMap="productGroupProductMap">
+		SELECT
+			GP.PRDGRPRDIDX
+			,GP.PRDGRIDX
+			,GP.PRDIDX
+			,GP.PRDGRPRDVIEW
+			,P.PRDNAME
+			,P.PRDPRC
+		FROM PRODUCTGROUPPRODUCT GP
+		INNER JOIN PRODUCTINFO P
+			ON GP.PRDIDX = TO_CHAR(P.PRDIDX)
+		WHERE GP.PRDGRIDX = #{prdgrIdx}
+		ORDER BY GP.PRDGRPRDIDX 
+	</select>
+	
+	<!--INSERT-->
+	<insert id="insertGroupProduct" parameterType="com.shoppingmall.exhibition.vo.ProductGroupProductVo">
+		<selectKey keyProperty="prdgrPrdIdx" resultType="integer" order="BEFORE">
+			SELECT NVL(MAX(PRDGRPRDIDX), 0) + 1
+			FROM PRODUCTGROUPPRODUCT
+		</selectKey>
+		INSERT INTO
+		PRODUCTGROUPPRODUCT
+		(PRDGRPRDIDX
+		,PRDGRIDX
+		,PRDIDX
+		,PRDGRPRDVIEW
+		)
+		VALUES
+		(#{prdgrPrdIdx}
+		,#{prdgrIdx}
+		,#{prdIdx}
+		,#{prdgrPrdView}
+		)
+	</insert>
+	
+	<!--UPDATE-->
+	<update id="updateGroupProductViews">
+		UPDATE PRODUCTGROUPPRODUCT
+		SET PRDGRPRDVIEW = 
+		<choose>
+			<when test="viewIdxList != null and !viewIdxList.isEmpty()">
+				CASE WHEN PRDGRPRDIDX IN
+				<foreach collection="viewIdxList" item="viewIdx" open="(" separator="," close=")">
+					#{viewIdx}					
+				</foreach>
+				THEN 'Y' ELSE 'N' END
+			</when>
+			<otherwise>'N'</otherwise>
+		</choose>
+		WHERE PRDGRIDX = #{prdgrIdx}
+	</update>
+	
+	<!--DELETE-->
+	<delete id="deleteGroupProducts">
+		DELETE FROM PRODUCTGROUPPRODUCT
+		WHERE PRDGRIDX = #{prdgrIdx}
+		AND PRDGRPRDIDX IN
+			<foreach collection="prdgrPrdIdxList" item="prdgrPrdIdx" open="(" separator="," close=")">
+				#{prdgrPrdIdx}			
+			</foreach>
+	</delete>
+</mapper>

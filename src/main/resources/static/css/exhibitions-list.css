@@ -67,6 +67,12 @@
     object-fit: cover;
 }
 
+.exhibition-card {
+    cursor: pointer;
+    color: inherit;
+    text-decoration: none;
+}
+
 .exhibition-card h4 {
 	margin: 0 0;
 }

@@ -85,8 +85,9 @@ function renderExhibitions(items) {
     }
 
     for (const item of items) {
-        const card = document.createElement("div")
+        const card = document.createElement("a")
         card.className = "exhibition-card"
+		card.href = "/exhibitions/detail?prdgrIdx=" + item.id
 
         const img = document.createElement("img")
         img.src = item.image

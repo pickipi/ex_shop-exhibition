@@ -7,6 +7,11 @@ public class ProductGroupProductVo { // 상품그룹전시상품
 	private String prdIdx; // 전시상품정보키
 	private String prdgrPrdView; // 상품전시여부
 	
+	// 화면 표시 데이터
+	private String prdName; // PRODUCTINFO : JOIN
+	private int prdPrc; // PRODUCTINFO : JOIN
+	private int salePrc; // 할인가
+	
 	public int getPrdgrPrdIdx() {
 		return prdgrPrdIdx;
 	}
@@ -30,5 +35,24 @@ public class ProductGroupProductVo { // 상품그룹전시상품
 	}
 	public void setPrdgrPrdView(String prdgrPrdView) {
 		this.prdgrPrdView = prdgrPrdView;
+	}
+	
+	public String getPrdName() {
+		return prdName;
+	}
+	public void setPrdName(String prdName) {
+		this.prdName = prdName;
+	}
+	public int getPrdPrc() {
+		return prdPrc;
+	}
+	public void setPrdPrc(int prdPrc) {
+		this.prdPrc = prdPrc;
+	}
+	public int getSalePrc() {
+		return salePrc;
+	}
+	public void setSalePrc(int salePrc) {
+		this.salePrc = salePrc;
 	}
 }

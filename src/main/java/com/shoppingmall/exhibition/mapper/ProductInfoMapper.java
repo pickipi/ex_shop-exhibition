@@ -14,5 +14,8 @@ public interface ProductInfoMapper {
 	
 	// 상품 등록
 	public int insertProduct(ProductInfoVo productInfoVo) throws Exception;
+	
+	// 같은 브랜드의 아직 담지 않은 상품 조회 (상품그룹전시상품)
+	// TODO: selectProductForGroup
 
 }

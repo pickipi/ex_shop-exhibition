@@ -11,19 +11,6 @@
 		<result property="prdptView" column="PRDPTVIEW"/>
 	</resultMap>
 	
-	<!--TABLE : PRODUCT-PATTERN-DETAIL-->
-	<resultMap type="com.shoppingmall.exhibition.vo.ProductPatternDetailVo" id="productPatternDetailMap">
-		<result property="ptDetailIdx" column="PTDETAILIDX"/>
-		<result property="prdgrIdx" column="PRDGRIDX"/>
-		<result property="prdptIdx" column="PRDPTIDX"/>
-		<result property="prdIdx" column="PRDIDX"/>
-		<result property="ptDetailType" column="PTDETAILTYPE"/>
-		<result property="ptDetailImg" column="PTDETAILIMG"/>
-		<result property="ptDetailDesc" column="PTDETAILDESC"/>
-		<result property="ptDetailMv" column="PTDETAILMV"/>
-		<result property="ptDetailView" column="PTDETAILVIEW"/>
-	</resultMap>
-	
 	<!--Query-->
 	
 	<!--SELECT-->
@@ -33,14 +20,6 @@
 		FROM PRODUCTPATTERNINFO
 		WHERE PRDGRIDX = #{prdgrIdx}
 		ORDER BY TO_NUMBER(PRDPTSORT), PRDPTIDX
-	</select>
-
-	<!--패턴별 상세 목록 조회 : 상세 구역에 표시-->	
-	<select id="selectPtDetailList" parameterType="int" resultMap="productPatternDetailMap">
-		SELECT *
-		FROM PRODUCTPATTERNDETAIL
-		WHERE PRDPTIDX = #{prdptIdx}
-		ORDER BY PTDETAILIDX
 	</select>
 	
 	<!--INSERT-->
@@ -67,37 +46,6 @@
 		)
 	</insert>
 	
-	<!--상세패턴등록-->
-	<insert id="insertPtDetail" parameterType="com.shoppingmall.exhibition.vo.ProductPatternDetailVo">
-		<selectKey keyProperty="ptDetailIdx" resultType="integer" order="BEFORE">
-			SELECT NVL(MAX(PTDETAILIDX), 0) + 1
-			FROM PRODUCTPATTERNDETAIL
-		</selectKey>
-		INSERT INTO
-		PRODUCTPATTERNDETAIL
-		(PTDETAILIDX
-		,PRDGRIDX
-		,PRDPTIDX
-		,PTDETAILTYPE
-		,PTDETAILIMG
-		,PTDETAILDESC
-		,PTDETAILMV
-		,PRDIDX
-		,PTDETAILVIEW
-		)
-		VALUES
-		(#{ptDetailIdx}
-		,#{prdptIdx}
-		,#{prdgrIdx}
-		,#{ptDetailType}
-		,#{ptDetailImg}
-		,#{ptDetailDesc}
-		,#{ptDetailMv}
-		,#{prdIdx}
-		,#{ptDetailView}
-		)
-	</insert>
-	
 	<!--DELETE-->
 	<!--패턴삭제-->
 	<delete id="deleteProductPatterns">
@@ -106,26 +54,6 @@
 		AND PRDPTIDX IN
 			<foreach collection="prdptIdxList" item="prdptIdx" open="(" separator="," close=")">
 				#{prdptIdx}
-			</foreach>
-	</delete>
-	
-	<!--선택 패턴의 상세 패턴 모두 삭제-->
-	<delete id="deletePtDetailsByPatterns">
-		DELETE FROM PRODUCTPATTERNDETAIL
-		WHERE PRDGRIDX = #{prdgrIdx}
-		AND PRDPTIDX IN
-			<foreach collection="prdptIdxList" item="prdptIdx" open="(" separator="," close=")">
-				#{prdptIdx}
-			</foreach>
-	</delete>
-	
-	<!--상세패턴삭제-->
-	<delete id="deletePtDetails">
-		DELETE FROM PRODUCTPATTERNDETAIL
-		WHERE PRDPTIDX = #{prdptIdx}
-		AND PTDETAILIDX IN
-			<foreach collection="ptDetailIdxList" item="ptDetailIdx" open="(" separator="," close=")">
-				#{ptDetailIdx}
 			</foreach>
 	</delete>
 </mapper>

@@ -49,6 +49,13 @@ public class ProductGroupController {
 								BindingResult bindingResult,
 								RedirectAttributes redirectAttributes) throws Exception {
 		
+		// (전시시작일 < 전시종료일) 검증 로직 추가
+		if(prdgrVo.getPrdgrStart() != null 
+		&& prdgrVo.getPrdgrEnd() != null 
+		&& (prdgrVo.getPrdgrEnd().isBefore(prdgrVo.getPrdgrStart()))){
+			bindingResult.rejectValue("prdgrEnd", "dateRange", "종료일은 시작일보다 빠를 수 없습니다.");
+		}
+		
 		if(bindingResult.hasErrors()) {
 			return "exhibition/insert-productgroup";
 		}

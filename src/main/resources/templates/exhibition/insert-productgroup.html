@@ -38,7 +38,11 @@
 		<table>
 			<tr>
 				<td style="font-weight:bold;">기획전명 </td>
-				<td><input type="text" th:field="*{prdgrName}" /></td>
+				<td>
+					<input type="text" th:field="*{prdgrName}" />
+					<span th:errors="*{prdgrName}" style="color:red;"></span>
+				</td>
+				
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">기획전브랜드 </td>
@@ -62,11 +66,20 @@
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">기획전전시기간 </td>
-				<td><input type="date" th:field="*{prdgrPrriod}" /></td>
+				<td>
+					<input type="date" th:field="*{prdgrStart}" required/> ~
+					<input type="date" th:field="*{prdgrEnd}" required/>
+					<span th:errors="*{prdgrStart}" style="color:red;"></span>
+					<span th:errors="*{prdgrEnd}" style="color:red;"></span>
+				</td>
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">상품할인율 </td>
-				<td><input type="number" min="0" max="100" th:field="*{prdgrSale}" /><span>%</span></td>
+				<td>
+					<input type="number" min="0" max="100" th:field="*{prdgrSale}" />
+					<span>%</span>
+					<span th:errors="*{prdgrSale}" style="color:red;"></span>
+				</td>
 			</tr>
 			<tr>
 				<td style="font-weight:bold;">기획전전시여부 </td>

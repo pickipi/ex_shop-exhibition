@@ -12,6 +12,17 @@
 		border: 1px solid black;
 		padding: 4px 8px;
 	}
+	
+	.pattern-area { /*패턴 구역 내부에 패턴 테이블 2개 (패턴 리스트 + 상세패턴 리스트)*/
+		display: flex;
+		align-items: flex-start; /*높이를 위쪽 라인에 맞춤*/
+		gap : 10px; /*두 테이블 사이 간격*/
+		margin-top: 10px;
+	}
+	.pattern-box {
+		border: 1px solid black;
+	}
+	
 </style>
 </head>
 <body>
@@ -67,99 +78,110 @@
 	</form>
 </div>
 
-<!--패턴 리스트 (선택한 기획전)-->
-<div style="border: 1px solid black; margin-top: 10px;" th:if="${selectedGroup}">
-	<h1>패턴 리스트</h1>
-	
-	<button type="submit" style="margin-bottom: 10px;">삭제</button>
-	<!--화면 검증 script(alert())-->
-	<form th:action="@{/admin/delete-pattern}" method="post" onsubmit="return checkDelete(this);">
-		<!--삭제 후 같은 기획전으로 돌아가기-->
-		<!--selectedGroup = 컨트롤러 GET메서드의 model("selectedGroup")를 가리킴-->
-		<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}" /> 
-		<table class="list">
-			<tr>
-				<th></th>
-				<th>기획전명</th>
-				<th>패턴타입</th>
-				<th>패턴순서</th>
-				<th>전시여부</th>
-				<th>상세추가</th>
-			</tr>
-			<tr th:if="${#lists.isEmpty(patterns)}">
-				<td colspan="5">등록된 패턴이 없습니다.</td>
-			</tr>
-			<tr th:each="p : ${patterns}">
-				<td><input type="checkbox" name="prdptIdxList" th:value="${p.prdptIdx}"/></td>
-				<td th:text="${selectedGroup.prdgrName}">기획전명</td>
-				<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
-				<td th:text="${p.prdptSort}">순서</td>
-				<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
-				<td> <!--패턴상세 테이블 토글-->
-					<button type="button" id="togglePtDetail" onclick="toggleTable()">상세</button>
-				</td>
-			</tr>
-		</table>
-	</form>
-	
-	<form th:unless="${#lists.isEmpty(groups)}"
-		  th:action="@{/admin/insert-pattern}" th:object="${productPatternInfoVo}" method="post">
-  			<button id = "ptDetailBtn" type="submit" style="display:none; margin-bottom: 10px;" >추가</button>
+<!--패턴 리스트(좌측) + 상세패턴 리스트(우측)-->
+<div class="pattern-area" th:if="${selectedGroup}">
 
-			<table class="list" id = "ptDetailTable" border="1" style="display: none; margin-top: 10px;">
+	<!--패턴 리스트 (선택한 기획전)-->
+	<div class="pattern-box">
+		<h1>패턴 리스트</h1>
+		
+		<form th:action="@{/admin/delete-pattern}" method="post" onsubmit="return checkDelete(this, 'prdptIdxList', '패턴');">
+			<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}" />
+			<button type="submit" style="margin-bottom: 10px;">삭제</button>
+			
+			<table class="list" th:with="cols=${ {'', '기획전명', '패턴타입', '패턴순서', '전시여부', '상세'} }">
 				<tr>
-					<th></th>
-					<th>패턴상세타입</th>
-					<th>패턴상세이미지</th>
-					<th>패턴상세텍스트</th>
-					<th>패턴상세동영상</th>
-					<th>패턴전시여부</th>
+					<th th:each="c : ${cols}" th:text="${c}"></th>
 				</tr>
-				<tr>
-					<td><input type="checkbox"/></td>
+				
+				<tr th:if="${#lists.isEmpty(patterns)}">
+					<td th:colspan="${cols.size()}">등록된 패턴이 없습니다.</td>
+				</tr>
+				
+				<!--선택한 패턴 줄은 배경색으로 표시-->
+				<tr th:each="p : ${patterns}" th:style="${p.prdptIdx == selectedPtIdx} ? 'background:#eef'">
+					<td><input type="checkbox" name="prdptIdxList" th:value="${p.prdptIdx}"/></td>
+					<td th:text="${selectedGroup.prdgrName}">기획전명</td>
+					<td th:text="${patternTypes[p.prdptType] != null} ? ${patternTypes[p.prdptType]} : ${p.prdptType}">패턴타입</td>
+					<td th:text="${p.prdptSort}">순서</td>
+					<td><input type="checkbox" th:checked="${p.prdptView == 'Y'}" disabled/></td>
+	
 					<td>
-						<select th:field="*{prdptType}">
-							<option th:each="t : ${patternTypes}" th:value="${t.key}" th:text="${t.value}"></option>
-						</select>
-					</td>
-					<td>선택된 파일 없음</td>
-					<td><input type="text" placeholder="패턴텍스트입력"/></td>
-					<td><input type="text" placeholder="패턴동영상url"/></td>
-					<td><input type="checkbox"/></td>
+						<!--상세패턴 닫힌 로직-->
+						<a th:if="${p.prdptIdx != selectedPtIdx}"
+							th:href="@{/admin/insert-pattern(prdgrIdx=${selectedGroup.prdgrIdx}, prdptIdx=${p.prdptIdx})}">상세</a>
+						<!--상세패턴 열린 로직-->
+						<a th:if="${p.prdptIdx == selectedPtIdx}"
+							th:href="@{/admin/insert-pattern(prdgrIdx=${selectedGroup.prdgrIdx})}">닫기</a>
+					</td>		
 				</tr>
 			</table>
-	  	</form>
-	  	
-	  	<form th:unless="${#lists.isEmpty(groups)}"
-		  th:action="@{/admin/delete-ptDetail}" th:object="${productPatternDetailVo}" method="post">
- 			<button id = "ptDetailBtn" type="submit" style="display:none; margin-bottom: 10px;" >삭제</button>
-	  	</form>
+		</form>
+	</div>
+
+	<!--패턴 상세 ([상세]를 누른 패턴)-->
+	<div class="pattern-box" th:if="${selectedPtIdx}">
+		<h1>패턴 상세</h1>
+	
+		<!--상세패턴 [추가/삭제] 추가 : th:action / 삭제 : th:formaction-->
+		<form th:action="@{/admin/insert-ptDetail}" th:object="${productPatternDetailVo}" method="post">
+			<!--기획전/패턴 정보를 Idx로 담아 보냄 (추가/삭제 공통)-->
+			<input type="hidden" th:field="*{prdgrIdx}" />   
+			<input type="hidden" th:field="*{prdptIdx}" />
+			
+			<div style="margin-bottom: 10px">
+				<button type="submit">추가</button> | 
+				<button type="submit" 
+						th:formaction="@{/admin/delete-ptDetail}"
+						onclick="return checkDelete(this.form, 'ptDetailIdxList', '상세패턴');">삭제</button>
+			</div>
+			
+			<table class="list" th:with="cols=${ {'','패턴상세타입', '패턴상세이미지', '패턴상세텍스트', '패턴상세동영상', '전시여부'} }">
+				<tr>
+					<th th:each="c : ${cols}" th:text="${c}"></th>
+				</tr>
+				
+				<!--상세패턴 입력 라인-->
+				<tr>
+					<td></td>
+					<td>
+						<select th:field="*{ptDetailType}">
+							<option th:each="t : ${ptDetailTypes}" th:value="${t.key}" th:text="${t.value}"></option>
+						</select>
+					</td>
+					
+					<td>(이미지 업로드 : 선택된 파일이 없습니다.)</td>
+					<td><input type="text" th:field="*{ptDetailDesc}" placeholder="패턴상세텍스트" /></td>
+					<td><input type="text" th:field="*{ptDetailMv}" placeholder="동영상 URL" /></td>
+					<td><input type="checkbox" th:field="*{ptDetailView}" value="Y" /></td>
+				</tr>
+				
+				<!--등록된 상세패턴 출력 라인-->
+				<tr th:if="${#lists.isEmpty(ptDetails)}">
+					<td th:colspan="${cols.size()}">등록된 상세패턴이 없습니다.</td>
+				</tr>
+				
+				<tr th:each="d : ${ptDetails}">
+					<td><input type="checkbox" name="ptDetailIdxList" th:value="${d.ptDetailIdx}" /></td>
+					<td th:text="${ptDetailTypes[d.ptDetailType] != null} ? ${ptDetailTypes[d.ptDetailType]} : ${d.ptDetailType}">타입</td>
+					<td th:text="${d.ptDetailImg}">이미지</td>
+					<td th:text="${d.ptDetailDesc}">텍스트</td>
+					<td th:text="${d.ptDetailMv}">동영상</td>
+					<td><input type="checkbox" th:checked="${d.ptDetailView == 'Y'}" disabled /></td>
+				</tr>
+			</table>
+		</form>
+	</div>
 </div>
+
 <script>
-	function checkDelete(form){
-		const count = form.querySelectorAll('input[name="prdptIdxList"]:checked').length;
-		
+	function checkDelete(form, checkboxName, label){
+		const count = form.querySelectorAll('input[name="' + checkboxName + '"]:checked').length;
 		if(count == 0){
-			alert('삭제할 패턴을 선택하세요.');
+			alert('삭제할 ' + label + '을(를) 선택하세요.');
 			return false;
 		}
-		return confirm(count + '개의 패턴을 삭제하시겠습니까?');
-	}
-	
-	function toggleTable(){
-		const table = document.getElementById("ptDetailTable");
-		const btn = document.getElementById("togglePtDetail");
-		const innerBtn = document.getElementById("ptDetailBtn");
-		
-		if(table.style.display === "none"){
-			table.style.display = "table";
-			innerBtn.style.display = "innerBtn";
-			btn.textContent = "닫기";
-		}else{
-			table.style.display = "none";
-			innerBtn.style.display = "none";
-			btn.textContent = "상세";
-		}
+		return confirm(count + '개의 ' + label + '을(를) 삭제하시겠습니까?');
 	}
 </script>
 </body>

@@ -49,7 +49,20 @@ public class ExhibitionDetailServiceImpl implements ExhibitionDetailService {
 	}
 
 	@Override
-	public List<ProductInfoVo> selectExhibitionProducts(int prdgrIdx) {
-		return mapper.selectExhibitionProducts(prdgrIdx);
+	public List<ProductInfoVo> selectExhibitionProducts(int prdgrIdx, String category, int page, int size) {
+
+		int offset = (page - 1) * size;
+
+		return mapper.selectExhibitionProducts(prdgrIdx, category, offset, size);
+	}
+
+	@Override
+	public int countExhibitionProducts(int prdgrIdx, String category) {
+		return mapper.countExhibitionProducts(prdgrIdx, category);
+	}
+
+	@Override
+	public List<String> selectCategories(int prdgrIdx) {
+		return mapper.selectCategories(prdgrIdx);
 	}
 }

@@ -11,5 +11,9 @@ public interface ExhibitionDetailService {
 
 	List<ExhibitionPatternVo> selectExhibitionPatterns(int prdgrIdx);
 
-	List<ProductInfoVo> selectExhibitionProducts(int prdgrIdx);
+	List<ProductInfoVo> selectExhibitionProducts(int prdgrIdx, String category, int page, int size);
+
+	int countExhibitionProducts(int prdgrIdx, String category);
+
+	List<String> selectCategories(int prdgrIdx);
 }

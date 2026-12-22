@@ -20,5 +20,10 @@ public interface ExhibitionDetailMapper {
 	List<ProductPatternDetailVo> selectExhibitionPatternDetails(@Param("prdgrIdx") int prdgrIdx,
 			@Param("prdptIdx") int prdptIdx);
 
-	List<ProductInfoVo> selectExhibitionProducts(@Param("prdgrIdx") int prdgrIdx);
+	List<ProductInfoVo> selectExhibitionProducts(@Param("prdgrIdx") int prdgrIdx, @Param("category") String category,
+			@Param("offset") int offset, @Param("size") int size);
+
+	int countExhibitionProducts(@Param("prdgrIdx") int prdgrIdx, @Param("category") String category);
+
+	List<String> selectCategories(@Param("prdgrIdx") int prdgrIdx);
 }

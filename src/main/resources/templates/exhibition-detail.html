@@ -19,25 +19,24 @@
         <div class="exhibition-patterns">
             <div class="exhibition-pattern" th:each="pattern : ${exhibitionPatterns}"></div>
         </div>
-        
+
         <div class="exhibition-products">
+
             <div class="category-buttons">
-                <button class="category-button" type="button" data-category="all">전체</button>
+                <button class="category-button" type="button" data-category="">전체</button>
+
+                <button class="category-button" type="button" th:each="category : ${categories}" th:data-category="${category}" th:text="${category}">
+                </button>
             </div>
-        
-            <div class="product-cards">
-                <div class="product-card"
-                     th:each="product : ${exhibitionProducts}"
-                     th:data-category="${product.prdCtgr}">
-                     <img class="product-image" th:src="${product.prdImg}">
-                     <p class="product-brand" th:text="${product.prdBr}"></p>
-                     <p class="product-name" th:text="${product.prdName}"></p>
-                     <p class="product-price" th:text="${product.prdPrc}"></p>
-                </div>
-            </div>
+
+            <div class="product-cards"></div>
+
+            <div id="pagination"></div>
+
         </div>
 
     </div>
+    <script th:src="@{/js/pagination.js}"></script>
     <script th:src="@{/js/exhibition-detail.js}"></script>
 </body>
 </html>

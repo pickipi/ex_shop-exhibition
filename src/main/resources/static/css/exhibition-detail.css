@@ -1,0 +1,158 @@
+@charset "UTF-8";
+
+.detail-container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    box-sizing: border-box;
+}
+
+.exhibition-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    color: #777;
+}
+
+.exhibition-breadcrumb a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.exhibition-breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.exhibition-breadcrumb a:last-child {
+    color: #222;
+}
+
+.exhibition-patterns {
+    width: 100%;
+    margin-bottom: 90px;
+}
+
+.exhibition-patterns:empty {
+    display: none;
+}
+
+.exhibition-pattern {
+    width: 100%;
+}
+
+.exhibition-pattern:empty {
+    display: none;
+}
+
+.category-buttons {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-bottom: 24px;
+    
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #fff;
+}
+
+.category-button {
+    border: 1px solid #ddd;
+    background: transparent;
+    padding: 14px 0;
+    font-size: 18px;
+    color: #222;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+.category-button:hover {
+    border-color: #222;
+    color: #222;
+}
+
+.category-button.active {
+    background-color: #222;
+    border-color: #222;
+    color: #fff;
+    font-weight: 700;
+}
+
+.product-cards {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: 15px;
+    row-gap: 90px;
+    margin-bottom: 90px;
+}
+
+.product-card {
+    min-width: 0;
+}
+
+.product-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+}
+
+.product-brand {
+    margin: 12px 0 4px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #222;
+}
+
+.product-name {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 400;
+    color: #222;
+}
+
+.product-price {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #222;
+}
+
+#pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+#pagination button {
+    border: none;
+    background: transparent;
+    padding: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#pagination button.active {
+    font-weight: 700;
+}
+
+.product-empty,
+.product-error {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 100px 0;
+    font-size: 16px;
+    font-weight: 400;
+    color: #777;
+    margin: 0;
+}
+
+.exhibition-pattern {
+    border: 1px solid #ddd;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+    text-align: center;
+}

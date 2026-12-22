@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.shoppingmall.exhibition.mapper.ExhibitionDetailMapper">
+
+    <select id="selectExhibitionDetail" resultMap="com.shoppingmall.exhibition.mapper.ProductGroupInfoMapper.productGroupInfoMap">
+        SELECT
+            PRDGRIDX,
+            PRDGRNAME
+        FROM
+            PRODUCTGROUPINFO
+        <where>
+            <include refid="com.shoppingmall.exhibition.mapper.ExhibitionListMapper.exhibitionListCondition"/>        
+            AND PRDGRIDX = #{prdgrIdx}
+        </where>
+    </select>
+    
+    <select id="selectExhibitionPatterns" resultMap="com.shoppingmall.exhibition.mapper.ProductPatternInfoMapper.productPatternInfoMap">
+        SELECT
+            PRDPTIDX,
+            PRDGRIDX,
+            PRDPTTYPE,
+            PRDPTSORT
+        FROM    
+            PRODUCTPATTERNINFO
+        WHERE
+            PRDGRIDX = #{prdgrIdx}
+            AND PRDPTVIEW = 'Y'
+        ORDER BY
+            TO_NUMBER(PRDPTSORT) ASC,
+            PRDPTIDX ASC
+    </select>
+    
+    <select id="selectExhibitionPatternDetails" resultMap="com.shoppingmall.exhibition.mapper.ProductPatternInfoMapper.productPatternDetailMap">
+        SELECT
+            PTDETAILIDX,
+            PTDETAILTYPE,
+            PTDETAILIMG,
+            PTDETAILDESC,
+            PTDETAILMV,
+            PRDIDX
+        FROM
+            PRODUCTPATTERNDETAIL
+        WHERE
+            PRDGRIDX = #{prdgrIdx}
+            AND PRDPTIDX = #{prdptIdx}
+            AND PTDETAILVIEW = 'Y'
+    </select>
+    
+    <sql id="exhibitionProductCondition">
+        PGP.PRDGRIDX = #{prdgrIdx}
+        AND PI.PRDVIEW = 'Y'
+    </sql>
+    
+    <select id="selectExhibitionProducts" resultMap="com.shoppingmall.exhibition.mapper.ProductInfoMapper.productInfoMap">
+        SELECT
+            PI.PRDIDX,
+            PI.PRDBR,
+            PI.PRDCTGR,
+            PI.PRDNAME,
+            PI.PRDPRC,
+            PI.PRDIMG
+        FROM
+            PRODUCTGROUPPRODUCT PGP
+        INNER JOIN
+            PRODUCTINFO PI
+            ON PGP.PRDIDX = PI.PRDIDX
+        <where>
+            <include refid="exhibitionProductCondition" />
+            <if test="category != null and category != ''">
+                AND PI.PRDCTGR = #{category}
+            </if>
+        </where>
+        ORDER BY
+            PI.PRDNAME ASC,
+            PI.PRDIDX ASC
+        OFFSET #{offset} ROWS
+        FETCH NEXT #{size} ROWS ONLY
+    </select>
+    
+    <select id="countExhibitionProducts" resultType="int">
+        SELECT
+            COUNT(*)
+        FROM
+            PRODUCTGROUPPRODUCT PGP
+        INNER JOIN
+            PRODUCTINFO PI
+            ON PGP.PRDIDX = PI.PRDIDX
+        <where>
+            <include refid="exhibitionProductCondition" />
+            <if test="category != null and category != ''">
+                AND PI.PRDCTGR = #{category}
+            </if>
+        </where>        
+    </select>
+    
+    <select id="selectCategories" resultType="String">
+        SELECT DISTINCT
+            PI.PRDCTGR
+        FROM
+            PRODUCTGROUPPRODUCT PGP
+        INNER JOIN
+            PRODUCTINFO PI
+            ON PGP.PRDIDX = PI.PRDIDX
+        <where>
+            <include refid="exhibitionProductCondition" />
+            AND PI.PRDCTGR IS NOT NULL
+        </where>
+        ORDER BY
+            PI.PRDCTGR ASC
+    </select>
+</mapper>

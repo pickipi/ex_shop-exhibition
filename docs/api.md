@@ -30,8 +30,6 @@
 | 기획전 목록 데이터 | GET | `/api/exhibitions?brand=&theme=&page=` | JSON | 완료 |
 | 기획전 상세 (상단 패턴 + 하단 상품) | GET | 미정 | | 미정 |
 
----
-
 ## 상세
 
 ### 상품 등록 `POST /admin/insert-product`
@@ -85,3 +83,62 @@
 |---|---|---|
 | prdgrIdx | 기획전 번호 (hidden) | 삭제 후 돌아갈 기획전 |
 | prdptIdxList | 패턴 번호 (체크박스, 여러 개) | 체크 안 하면 "삭제할 패턴을 선택하세요." |
+
+
+---
+
+### 기획전 목록 조회 API
+
+**GET** `/api/exhibitions`
+
+#### 요청 파라미터
+
+| 이름 | 타입 | 필수 | 기본값 | 설명 |
+|---|---|---|---|---|
+| brand | String | X | 없음 | 브랜드 필터 |
+| theme | String | X | 없음 | 테마 필터 |
+| page | Integer | X | 1 | 페이지 번호 (1 이상) |
+
+**요청 예시**
+```http
+GET /api/exhibitions?brand=&theme=&page=1
+```
+
+#### 정상 응답 (200 OK)
+
+```json
+{
+  "items": [
+    {
+      "id": 1,
+      "name": "기획전 예시",
+      "image": "/images/example.jpg",
+      "brand": "브랜드A",
+      "theme": "시즌"
+    }
+  ],
+  "totalCount": 1,
+  "totalPages": 1,
+  "currentPage": 1,
+  "size": 5
+}
+```
+
+#### 응답 필드
+
+| 필드 | 타입 | 설명 |
+|---|---|---|
+| items | Array | 기획전 목록 |
+| totalCount | Integer | 필터 조건에 해당하는 전체 기획전 수 |
+| totalPages | Integer | 전체 페이지 수 |
+| currentPage | Integer | 현재 페이지 |
+| size | Integer | 페이지당 조회 개수 |
+
+#### 조회 조건
+
+- 전시 여부가 `Y`인 기획전만 조회
+- 현재 날짜가 전시 기간에 포함된 기획전만 조회
+- 브랜드·테마 조건이 있으면 필터링
+- 기획전 ID 내림차순 정렬
+- OFFSET / FETCH NEXT 방식으로 페이지네이션 처리
+- 조회 결과가 없으면 `items: []` 반환

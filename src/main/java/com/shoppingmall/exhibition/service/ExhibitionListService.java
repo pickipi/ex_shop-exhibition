@@ -2,11 +2,11 @@ package com.shoppingmall.exhibition.service;
 
 import java.util.List;
 
-import com.shoppingmall.exhibition.vo.ExhibitionListVO;
+import com.shoppingmall.exhibition.vo.ExhibitionListVo;
 
 public interface ExhibitionListService {
 
-	List<ExhibitionListVO> selectExhibitionList(String brand, String theme, int page, int size);
+	List<ExhibitionListVo> selectExhibitionList(String brand, String theme, int page, int size);
 
 	int countExhibitionsList(String brand, String theme);
 

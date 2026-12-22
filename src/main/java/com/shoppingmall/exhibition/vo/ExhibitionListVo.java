@@ -5,7 +5,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ExhibitionListVO {
+public class ExhibitionListVo {
 	private Long id;
 	private String name;
 	private String image;

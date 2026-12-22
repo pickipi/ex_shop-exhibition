@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.shoppingmall.exhibition.service.ExhibitionListService;
-import com.shoppingmall.exhibition.vo.ExhibitionListVO;
+import com.shoppingmall.exhibition.vo.ExhibitionListVo;
 
 import lombok.RequiredArgsConstructor;
 
@@ -43,7 +43,7 @@ public class ExhibitionListController {
 
 		final int size = 60;
 
-		List<ExhibitionListVO> exhibitions = service.selectExhibitionList(brand, theme, page, size);
+		List<ExhibitionListVo> exhibitions = service.selectExhibitionList(brand, theme, page, size);
 
 		int totalCount = service.countExhibitionsList(brand, theme);
 

@@ -19,5 +19,4 @@ public interface ProductPatternInfoMapper {
 	// 패턴 삭제
 	public int deleteProductPatterns(@Param("prdgrIdx") int prdgrIdx,
 			 						@Param("prdptIdxList") List<Integer> prdptIdxList) throws Exception;
-
 }

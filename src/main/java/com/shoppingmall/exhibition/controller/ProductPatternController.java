@@ -4,8 +4,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -18,6 +16,8 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.shoppingmall.exhibition.service.ProductGroupInfoService;
 import com.shoppingmall.exhibition.service.ProductPatternInfoService;
+import com.shoppingmall.exhibition.service.PtDetailService;
+import com.shoppingmall.exhibition.vo.ProductPatternDetailVo;
 import com.shoppingmall.exhibition.vo.ProductPatternInfoVo;
 
 import jakarta.validation.Valid;
@@ -29,6 +29,9 @@ public class ProductPatternController {
 
 	@Autowired
 	ProductPatternInfoService prdptService;
+	
+	@Autowired
+	PtDetailService ptDetailService;
 	
 	// 패턴타입 (값 : 화면 표시명)
 	@ModelAttribute("patternTypes")
@@ -44,6 +47,7 @@ public class ProductPatternController {
 	// 패턴 등록 화면 (GET)
 	@RequestMapping(value = "/admin/insert-pattern", method = RequestMethod.GET)
 	public String insertPatternForm(@RequestParam(value = "prdgrIdx", required = false) Integer prdgrIdx,
+									@RequestParam(value = "prdptIdx", required = false) Integer prdptIdx,
 									Model model) throws Exception { // null검사를 위해 Integer타입
 
 		ProductPatternInfoVo prdptVo = new ProductPatternInfoVo();
@@ -53,7 +57,28 @@ public class ProductPatternController {
 		model.addAttribute("productPatternInfoVo", prdptVo);
 		addPatternPageData(prdgrIdx, model);
 		
+		// 패턴 리스트의 [상세]버튼을 눌렀을때 로직
+		if(prdgrIdx != null && prdptIdx != null) {
+			ProductPatternDetailVo ptDetailVo = new ProductPatternDetailVo();
+			ptDetailVo.setPrdgrIdx(prdgrIdx); 
+			ptDetailVo.setPrdptIdx(prdptIdx); // 추가 form의 hidden값을 위함
+			ptDetailVo.setPtDetailView("Y"); // 전시여부는 기본값 '체크'
+			model.addAttribute("productPatternDetailVo", ptDetailVo); // 추가 form의 th:object
+			model.addAttribute("selectedPtIdx", prdptIdx); 
+			model.addAttribute("ptDetails", ptDetailService.selectPtDetailList(prdptIdx)); // 상세 리스트
+		}
+		
 		return "exhibition/insert-pattern";
+	}
+	
+	// 패턴상세타입 select 값 (이미지 / 텍스트 / 동영상) <-> 패턴타입과는 다른 패턴상세타입
+	@ModelAttribute("ptDetailTypes")
+	public Map<String, String> ptDetailTypes(){
+		Map<String, String> types = new LinkedHashMap<>();
+		types.put("img", "이미지");
+		types.put("text", "텍스트");
+		types.put("movie", "동영상");
+		return types;
 	}
 
 	private void addPatternPageData(Integer prdgrIdx, Model model) throws Exception{

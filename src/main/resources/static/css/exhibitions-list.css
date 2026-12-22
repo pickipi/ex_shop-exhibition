@@ -53,16 +53,18 @@
 }
 
 #exhibition-list {
-	display: grid;
-	grid-template-columns: repeat(4, 1fr);
-	column-gap: 15px;
-	row-gap: 90px;
-	margin-bottom: 90px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 15px;
+    row-gap: 90px;
+    margin-bottom: 90px;
 }
 
 #exhibition-list img {
-	width: 340px;
-	height: 500px;
+    display: block;
+    width: 100%;
+    aspect-ratio: 340 / 500;
+    object-fit: cover;
 }
 
 .exhibition-card h4 {

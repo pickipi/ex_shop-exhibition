@@ -29,6 +29,29 @@
 			PRODUCTINFO
 	</select>
 	
+	<select id="selectProductsForGroup" parameterType="int" resultMap="productInfoMap">
+		SELECT
+			P.PRDIDX
+			, P.PRDBR
+			, P.PRDNAME
+			, P.PRDPRC
+		FROM PRODUCTGROUPINFO G
+		INNER JOIN PRODUCTINFO P
+			ON P.PRDBR = G.PRDGRBR
+		WHERE G.PRDGRIDX = #{prdgrIdx}
+		AND NOT EXISTS (
+			SELECT 1
+			FROM PRODUCTGROUPPRODUCT GP
+			WHERE GP.PRDGRIDX = G.PRDGRIDX
+			AND GP.PRDIDX = TO_CHAR(P.PRDIDX)
+						SELECT 1
+			FROM PRODUCTGROUPPRODUCT GP
+			WHERE GP.PRDGRIDX = G.PRDGRIDX
+			AND GP.PRDIDX = TO_CHAR(P.PRDIDX)
+		)
+		ORDER BY P.PRDIDX
+	</select>
+	
 	<!--INSERT-->
 	<insert id="insertProduct" parameterType="com.shoppingmall.exhibition.vo.ProductInfoVo">
 		<selectKey keyProperty="prdIdx" resultType="integer" order="BEFORE">

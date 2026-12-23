@@ -14,14 +14,6 @@
 		<result property="prdgrSale" column="PRDGRSALE"/>
 	</resultMap>
 	
-	<!--TABLE : PRODUCT-GROUP-PRODUCT-->
-	<resultMap type="com.shoppingmall.exhibition.vo.ProductGroupProductVo" id="productGroupProductMap">
-		<result property="prdgrPrdIdx" column="PRDGRPRDIDX"/>
-		<result property="prdgrIdx" column="PRDGRIDX"/>
-		<result property="prdIdx" column="PRDIDX"/>
-		<result property="prdgrPrdView" column="PRDGRPRDVIEW"/>
-	</resultMap>
-	
 	<!--Query-->
 	
 	<!--SELECT-->

@@ -58,15 +58,18 @@
 		SET PRDGRPRDVIEW = 
 		<choose>
 			<when test="viewIdxList != null and !viewIdxList.isEmpty()">
-				CASE WHEN PRDGRPRDIDX IN
-				<foreach collection="viewIdxList" item="viewIdx" open="(" separator="," close=")">
-					#{viewIdx}					
-				</foreach>
-				THEN 'Y' ELSE 'N' END
+				CASE WHEN PRDGRPRDIDX 
+					IN
+					<foreach collection="viewIdxList" item="viewIdx" open="(" separator="," close=")">
+						#{viewIdx}					
+					</foreach>
+					THEN 'Y'
+					ELSE 'N' 
+				END
 			</when>
-			<otherwise>'N'</otherwise>
+			<otherwise>'N'</otherwise> <!--체크가 하나도 없으면 전부 N (else)-->
 		</choose>
-		WHERE PRDGRIDX = #{prdgrIdx}
+		WHERE PRDGRIDX = #{prdgrIdx} <!--해당 기획전의 상품만 수정하도록 조건-->
 	</update>
 	
 	<!--DELETE-->

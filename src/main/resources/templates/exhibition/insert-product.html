@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<title>기획전 상품 등록</title>
+</head>
+<body>
+<p th:if="${msg}" th:text="${msg}"></p>
+<a th:href="@{/admin/insert-pattern(prdgrIdx=${selectedGroup?.prdgrIdx})}">패턴 등록</a>
+
+<h1>기획전 상품 등록</h1>
+
+<!--기획전을 바꾸면 해당 기획전의 상품으로 다시 조회-->
+ <select onchange="location.href='?prdgrIdx=' + this.value">
+	<option value="">-- 기획전 선택 --</option>
+	<option th:each="g : ${groups}" th:value="${g.prdgrIdx}" th:text="${g.prdgrName}" 
+			th:selected="${g.prdgrIdx == selectedGroup?.prdgrIdx}"></option>
+</select>
+
+<div class="product-area" th:if="${selectedGroup}">
+
+	<!--좌측 영역 : 담을 수 있는 상품-->
+	<div class="product-box">
+		<h2 th:text="${selectedGroup.prdgrBr} + ' 상품 리스트'">브랜드 상품 리스트</h2>
+		
+		<form id="insertForm" th:action="@{/admin/insert-group-product}" method="post" 
+				onsubmit="return checkSelected(this, 'prdIdxList', '담을');">
+			
+			<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}"/>
+			
+			<table class="list">
+				<tr>
+					<th></th>
+					<th>상품명</th>
+					<th>가격</th>
+				</tr>
+				
+				<tr th:if="${#lists.isEmpty(products)}">
+					<td colspan="3">담을 수 있는 상품이 없습니다.</td>
+				</tr>
+				<tr th:each="p : ${products}">
+					<td><input type="checkbox" name="prdIdxList" th:value="${p.prdIdx}"/></td>
+					<td th:text="${p.prdName}">상품명</td>
+					<td th:text="${#numbers.formatInteger(p.prdPrc, 1, 'COMMA')}">가격</td>
+				</tr>
+			</table>
+		</form>
+	</div>
+	
+	<!--좌측 영역 밖에 존재하는 ( -> ) 버튼 영역-->
+	<button type="submit" form="insertForm">▶</button>
+	
+	<!--우측 영역 : 담긴 상품 (저장 - th:action, 삭제 - th:formaction-->
+	<div class="product-box">
+		<h2>기획전 상품 리스트</h2>
+		
+		<form th:action="@{/admin/update-group-product}" method="post">
+			<input type="hidden" name="prdgrIdx" th:value="${selectedGroup.prdgrIdx}"/>
+		
+			<div style="margin-bottom: 10px;">
+				<button type="submit">저장</button> | 
+				<button type="submit"
+						th:formaction="@{/admin/delete-group-product}"
+						onclick="return checkSelected(this.form, 'prdgrPrdIdxList', '삭제할') &amp;&amp; confirm('선택한 상품을 삭제하시겠습니까?');">삭제</button>
+			</div>
+			
+			 <table class="list">
+				<tr>
+					<th></th>
+					<th>상품명</th>
+					<th th:text="'할인가 (' + ${selectedGroup.prdgrSale ?: '0'} + '%)'">할인가</th>
+					<th>전시여부</th>
+				</tr>
+				
+				<tr th:if="${#lists.isEmpty(groupProducts)}">
+					<td colspan="4">담긴 상품이 없습니다.</td>
+				</tr>
+				
+				<tr th:each="gp : ${groupProducts}">
+					<td><input type="checkbox" name="prdgrPrdIdxList" th:value="${gp.prdgrPrdIdx}"/></td>
+					<td th:text="${gp.prdName}">상품명</td>
+					<td th:text="${#numbers.formatInteger(gp.salePrc, 1, 'COMMA')}">할인가</td>
+					<td><input type="checkbox" name="viewIdxList" th:value="${gp.prdgrPrdIdx}" th:checked="${gp.prdgrPrdView == 'Y'}"/></td>
+				</tr>
+			</table>
+		</form>
+	</div>
+</div>
+
+<script>
+	function checkSelected(form, checkboxName, label){
+		const count = form.querySelectorAll('input[name="' + checkboxName + '"]:checked').length;
+		if(count == 0){
+			alert(label + ' 상품을 선택하세요.');
+			return false;
+		}
+		return true;
+	}
+</script>
+
+</body>
+</html>

@@ -1,5 +1,6 @@
 package com.shoppingmall.exhibition.service.impl;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -10,9 +11,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.shoppingmall.exhibition.mapper.ProductGroupInfoMapper;
 import com.shoppingmall.exhibition.mapper.ProductGroupProductMapper;
+import com.shoppingmall.exhibition.mapper.ProductInfoMapper;
 import com.shoppingmall.exhibition.service.ProductGroupProductService;
 import com.shoppingmall.exhibition.vo.ProductGroupInfoVo;
 import com.shoppingmall.exhibition.vo.ProductGroupProductVo;
+import com.shoppingmall.exhibition.vo.ProductInfoVo;
 
 @Service
 public class ProductGroupProductServiceImpl implements ProductGroupProductService{
@@ -21,7 +24,10 @@ public class ProductGroupProductServiceImpl implements ProductGroupProductServic
 	ProductGroupProductMapper prdgrPrdMapper;
 	
 	@Autowired
-	ProductGroupInfoMapper prdgrMapper; // 할인율 조회
+	ProductGroupInfoMapper prdgrMapper; // 할인율 조회용
+	
+	@Autowired
+	ProductInfoMapper prdMapper; // 담을 수 있는 상품 조회용
 	
 	private static final Logger logger = LoggerFactory.getLogger(ProductGroupProductServiceImpl.class);
 	
@@ -46,9 +52,18 @@ public class ProductGroupProductServiceImpl implements ProductGroupProductServic
 	@Override
 	@Transactional(rollbackFor = Exception.class) // 하나라도 실패하면 전부 롤백
 	public int insertGroupProducts(int prdgrIdx, List<Integer> prdIdxList) throws Exception {
+		
+		// 중복 담기 방지, 담을 수 있는 상품번호 체크
+		List<Integer> selectable = new ArrayList<>();
+		for(ProductInfoVo prd : prdMapper.selectProductsForGroup(prdgrIdx)) {
+			selectable.add(prd.getPrdIdx());
+		}
+		
 		int count = 0;
 		
 		for(Integer prdIdx : prdIdxList) {
+			if(!selectable.contains(prdIdx)) continue; // 이미 담긴 상품이거나 브랜드가 다르면 건너뜀
+			
 			ProductGroupProductVo prdgrPrdVo = new ProductGroupProductVo();
 			prdgrPrdVo.setPrdgrIdx(prdgrIdx);
 			prdgrPrdVo.setPrdIdx(String.valueOf(prdIdx)); // PRDIDX가 String 타입

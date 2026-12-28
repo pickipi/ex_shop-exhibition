@@ -9,7 +9,8 @@ async function loadExhibitions(params) {
         }
 
         const data = await response.json()
-        console.log(data)
+       	
+		clearContainer("error-container")
 
         renderExhibitions(data.items)
         renderPagination(data.currentPage, data.totalPages, 10, changeListPage)
@@ -40,25 +41,71 @@ async function loadExhibitions(params) {
     }
 }
 
+function renderExhibitions(items) {
+	const exhibitionListContainer = clearContainer("exhibition-list")
+
+    if (items.length === 0) {
+        const emptyMsg = document.createElement("p")
+        emptyMsg.className = "exhibition-empty"
+        emptyMsg.textContent = "선택된 필터에 해당하는 기획전이 없습니다."
+
+        exhibitionListContainer.appendChild(emptyMsg)
+        return
+    }
+
+    for (const item of items) {
+        const cardContainer = document.createElement("a")
+        cardContainer.className = "exhibition-card"
+        cardContainer.href = "/exhibitions/detail?prdgrIdx=" + item.id
+
+        const imgContainer = document.createElement("img")
+        imgContainer.src = item.image
+
+        cardContainer.appendChild(imgContainer)
+
+        const brandConatiner = document.createElement("h4")
+        brandConatiner.textContent = item.brand
+
+        cardContainer.appendChild(brandConatiner)
+
+        const titleConatiner = document.createElement("p")
+        titleConatiner.textContent = item.name
+
+        cardContainer.appendChild(titleConatiner)
+
+        exhibitionListContainer.append(cardContainer)
+    }
+}
+
 function renderExhibitionError(title) {
-    const list = document.getElementById("error-container")
-    list.innerHTML = ""
+	const errorContainer = clearContainer("error-container")
+	clearContainer("exhibition-list")
+	clearContainer("pagination")
 
-    const errorHeadMsag = document.createElement("h1")
-    errorHeadMsag.textContent = title
+    const errorTitleContainer = document.createElement("h1")
+    errorTitleContainer.textContent = title
 
-    const errorMsg = document.createElement("h3")
-    errorMsg.textContent = "기획전을 불러오지 못했습니다."
+    const errorMsgContainer = document.createElement("h3")
+    errorMsgContainer.textContent = "기획전을 불러오지 못했습니다."
 
-    list.appendChild(errorHeadMsag)
-    list.appendChild(errorMsg)
+    errorContainer.appendChild(errorTitleContainer)
+    errorContainer.appendChild(errorMsgContainer)
 
-    const backBtn = document.createElement("button")
-    backBtn.textContent = "기획전 목록으로 돌아가기"
+    const backButtonContainer = document.createElement("button")
+    backButtonContainer.textContent = "기획전 목록으로 돌아가기"
 
-    backBtn.addEventListener("click", () => window.location.href = "/exhibitions")
+    backButtonContainer.addEventListener("click", () => window.location.href = "/exhibitions")
 
-    list.appendChild(backBtn)
+    errorContainer.appendChild(backButtonContainer)
+}
+
+function restoreFromUrl() {
+    const params = new URLSearchParams(window.location.search)
+
+    document.getElementById("brand").value = params.get("brand") ?? ""
+    document.getElementById("theme").value = params.get("theme") ?? ""
+
+    loadExhibitions(params)
 }
 
 function changeListPage(page = 1) {
@@ -70,51 +117,13 @@ function changeListPage(page = 1) {
     changePage(params, "/exhibitions", restoreFromUrl)
 }
 
-function renderExhibitions(items) {
-    const list = document.getElementById("exhibition-list")
-    list.innerHTML = ""
-
-    if (items.length === 0) {
-        const emptyMsg = document.createElement("p")
-        emptyMsg.className = "exhibition-empty"
-        emptyMsg.textContent = "선택된 필터에 해당하는 기획전이 없습니다."
-
-        list.appendChild(emptyMsg)
-        return
-    }
-
-    for (const item of items) {
-        const card = document.createElement("a")
-        card.className = "exhibition-card"
-        card.href = "/exhibitions/detail?prdgrIdx=" + item.id
-
-        const img = document.createElement("img")
-        img.src = item.image
-
-        card.appendChild(img)
-
-        const brand = document.createElement("h4")
-        brand.textContent = item.brand
-
-        card.appendChild(brand)
-
-        const title = document.createElement("p")
-        title.textContent = item.name
-
-        card.appendChild(title)
-
-        list.append(card)
-    }
+function clearContainer(id) {
+	const container = document.getElementById(id)
+	container.innerHTML = ""
+	
+	return container
 }
 
-function restoreFromUrl() {
-    const params = new URLSearchParams(window.location.search)
-
-    document.getElementById("brand").value = params.get("brand") ?? ""
-    document.getElementById("theme").value = params.get("theme") ?? ""
-
-    loadExhibitions(params)
-}
 
 window.addEventListener("popstate", restoreFromUrl)
 

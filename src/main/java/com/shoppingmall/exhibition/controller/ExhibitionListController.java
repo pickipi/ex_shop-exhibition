@@ -37,17 +37,17 @@ public class ExhibitionListController {
 			@RequestParam(value = "theme", required = false) String theme,
 			@RequestParam(value = "page", defaultValue = "1") int page) {
 
-		if (page < 1) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "페이지는 1 이상이어야 합니다.");
-		}
-
 		final int size = 60;
-
-		List<ExhibitionListVo> exhibitions = service.selectExhibitionList(brand, theme, page, size);
 
 		int totalCount = service.countExhibitionsList(brand, theme);
 
 		int totalPages = (int) Math.ceil((double) totalCount / size);
+
+		if (page < 1 || page > Math.max(1, totalPages)) {
+			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 페이지입니다.");
+		}
+
+		List<ExhibitionListVo> exhibitions = service.selectExhibitionList(brand, theme, page, size);
 
 		Map<String, Object> result = new HashMap<>();
 

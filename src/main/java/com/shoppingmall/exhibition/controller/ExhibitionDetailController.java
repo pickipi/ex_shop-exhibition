@@ -47,10 +47,6 @@ public class ExhibitionDetailController {
 
 		final int size = 20;
 
-		if (page < 1) {
-			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "잘못된 페이지 번호입니다.");
-		}
-
 		if (service.selectExhibitionDetail(prdgrIdx) == null) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 기획상품입니다.");
 		}
@@ -59,7 +55,7 @@ public class ExhibitionDetailController {
 
 		int totalPages = (int) Math.ceil((double) totalCount / size);
 
-		if (page > Math.max(1, totalPages)) {
+		if (page < 1 || page > Math.max(1, totalPages)) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 페이지입니다.");
 		}
 

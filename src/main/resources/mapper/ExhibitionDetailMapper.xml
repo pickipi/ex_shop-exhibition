@@ -48,6 +48,8 @@
             PRDGRIDX = #{prdgrIdx}
             AND PRDPTIDX = #{prdptIdx}
             AND PTDETAILVIEW = 'Y'
+        ORDER BY
+            PTDETAILIDX
     </select>
     
     <sql id="exhibitionProductCondition">

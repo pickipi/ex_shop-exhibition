@@ -28,6 +28,9 @@ async function loadProducts(params) {
             case 404:
                 renderProductError("요청한 페이지를 찾을 수 없습니다.")
                 break
+            case 500:
+                renderExhibitionError("서버에서 오류가 발생했습니다.")
+                break
             default:
                 renderProductError("상품 조회 중 오류가 발생했습니다.")
                 break
@@ -36,58 +39,72 @@ async function loadProducts(params) {
 }
 
 function renderProducts(items) {
-    const products = document.querySelector(".product-cards")
-    products.innerHTML = ""
+    const productContainer = clearContainer("product-cards")
 
     if (items.length === 0) {
         const emptyMsg = document.createElement("p")
         emptyMsg.className = "product-empty"
         emptyMsg.textContent = "해당하는 상품이 없습니다."
-        products.appendChild(emptyMsg)
+        productContainer.appendChild(emptyMsg)
         return
     }
 
     for (const item of items) {
-        const card = document.createElement("div")
-        card.className = "product-card"
+        const cardContainer = document.createElement("div")
+        cardContainer.className = "product-card"
 
-        const img = document.createElement("img")
-        img.className = "product-image"
-        img.src = item.prdImg
-        img.alt = item.prdName
-        card.appendChild(img)
+        const imgContainer = document.createElement("img")
+        imgContainer.className = "product-image"
+        imgContainer.src = item.prdImg
+        imgContainer.alt = item.prdName
+        cardContainer.appendChild(imgContainer)
 
-        const brand = document.createElement("p")
-        brand.className = "product-brand"
-        brand.textContent = item.prdBr
-        card.appendChild(brand)
+        const brandContainer = document.createElement("p")
+        brandContainer.className = "product-brand"
+        brandContainer.textContent = item.prdBr
+        cardContainer.appendChild(brandContainer)
 
-        const name = document.createElement("p")
-        name.className = "product-name"
-        name.textContent = item.prdName
-        card.appendChild(name)
+        const nameContainer = document.createElement("p")
+        nameContainer.className = "product-name"
+        nameContainer.textContent = item.prdName
+        cardContainer.appendChild(nameContainer)
 
-        const price = document.createElement("p")
-        price.className = "product-price"
-        price.textContent =
+        const priceContainer = document.createElement("p")
+        priceContainer.className = "product-price"
+        priceContainer.textContent =
             Number(item.prdPrc).toLocaleString("ko-KR") + "원"
-        card.appendChild(price)
+        cardContainer.appendChild(priceContainer)
 
-        products.appendChild(card)
+        productContainer.appendChild(cardContainer)
     }
 }
 
 function renderProductError(message) {
-    const products = document.querySelector(".product-cards")
-    products.innerHTML = ""
+    const productContainer = clearContainer("product-cards")
 
     const errorMsg = document.createElement("p")
     errorMsg.className = "product-error"
     errorMsg.textContent = message
 
-    products.appendChild(errorMsg)
+    productContainer.appendChild(errorMsg)
 
-    document.getElementById("pagination").innerHTML = ""
+    clearContainer("pagination")
+}
+
+function restoreUrl() {
+    const params = new URLSearchParams(window.location.search)
+    const category = params.get("category") ?? ""
+
+    const buttons = document.querySelectorAll(".category-button")
+
+    for (const button of buttons) {
+        button.classList.toggle(
+            "active",
+            button.dataset.category === category
+        )
+    }
+
+    loadProducts(params)
 }
 
 function changeDetailPage(page = 1) {
@@ -117,20 +134,11 @@ function initCategoryEvents() {
     }
 }
 
-function restoreUrl() {
-    const params = new URLSearchParams(window.location.search)
-    const category = params.get("category") ?? ""
+function clearContainer(id) {
+    const container = document.getElementById(id)
+    container.innerHTML = ""
 
-    const buttons = document.querySelectorAll(".category-button")
-
-    for (const button of buttons) {
-        button.classList.toggle(
-            "active",
-            button.dataset.category === category
-        )
-    }
-
-    loadProducts(params)
+    return container
 }
 
 window.addEventListener("popstate", restoreUrl)

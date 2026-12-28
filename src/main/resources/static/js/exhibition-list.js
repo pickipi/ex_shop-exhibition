@@ -63,15 +63,15 @@ function renderExhibitions(items) {
 
         cardContainer.appendChild(imgContainer)
 
-        const brandConatiner = document.createElement("h4")
-        brandConatiner.textContent = item.brand
+        const brandContainer = document.createElement("h4")
+        brandContainer.textContent = item.brand
 
-        cardContainer.appendChild(brandConatiner)
+        cardContainer.appendChild(brandContainer)
 
-        const titleConatiner = document.createElement("p")
-        titleConatiner.textContent = item.name
+        const titleContainer = document.createElement("p")
+        titleContainer.textContent = item.name
 
-        cardContainer.appendChild(titleConatiner)
+        cardContainer.appendChild(titleContainer)
 
         exhibitionListContainer.append(cardContainer)
     }

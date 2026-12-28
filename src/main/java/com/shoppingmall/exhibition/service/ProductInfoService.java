@@ -12,4 +12,6 @@ public interface ProductInfoService {
 	// 상품 등록
 	public int insertProduct(ProductInfoVo productInfoVo) throws Exception;
 
+	// 기획전 브랜드 상품 중 아직 담지 않은 상품
+	public List<ProductInfoVo> selectProductsForGroup(int prdgrIdx) throws Exception;
 }

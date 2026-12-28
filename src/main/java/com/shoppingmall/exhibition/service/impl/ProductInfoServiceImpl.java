@@ -51,4 +51,9 @@ public class ProductInfoServiceImpl implements ProductInfoService{
 		
 		return result;
 	}
+	
+	@Override
+	public List<ProductInfoVo> selectProductsForGroup(int prdgrIdx) throws Exception {
+		return productInfoMapper.selectProductsForGroup(prdgrIdx);
+	}
 }

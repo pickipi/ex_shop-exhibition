@@ -28,6 +28,7 @@
 <body>
 <p th:if="${msg}" th:text="${msg}"></p>
 <a th:href="@{/admin/insert-productgroup}">기획전 등록</a>
+<a th:href="@{/admin/insert-group-product(prdgrIdx=${selectedGroup?.prdgrIdx})}">기획전 상품 등록</a>
 
 <!--패턴 추가-->
 <div style="border: 1px solid black;">

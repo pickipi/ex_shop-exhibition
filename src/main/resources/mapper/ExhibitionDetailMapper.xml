@@ -53,6 +53,7 @@
     <sql id="exhibitionProductCondition">
         PGP.PRDGRIDX = #{prdgrIdx}
         AND PI.PRDVIEW = 'Y'
+        AND PGP.PRDGRPRDVIEW = 'Y'
     </sql>
     
     <select id="selectExhibitionProducts" resultMap="com.shoppingmall.exhibition.mapper.ProductInfoMapper.productInfoMap">

@@ -12,36 +12,72 @@
 ## 관리자
 | 기능 | 메서드 | URL | 결과 | 상태 |
 |---|---|---|---|---|
-| 상품 등록 화면 | GET | `/admin/insert-product` | `exhibition/insert-product` | 완료 |
-| 상품 등록 | POST | `/admin/insert-product` | redirect `/admin/product-list` | 완료 |
-| 상품 목록 | GET | `/admin/product-list` | `exhibition/product-list` | 완료 |
+| 테스트 상품 등록 화면 | GET | `/admin/insert-product` | `exhibition/insert-product` | 완료 |
+| 테스트 상품 등록 | POST | `/admin/insert-product` | redirect `/admin/product-list` | 완료 |
+| 전체 상품 목록 | GET | `/admin/product-list` | `exhibition/product-list` | 완료 |
 | 기획전 등록 화면 | GET | `/admin/insert-productgroup` | `exhibition/insert-productgroup` | 완료 |
 | 기획전 등록 | POST | `/admin/insert-productgroup` | redirect `/admin/insert-pattern?prdgrIdx={새 번호}` | 완료 |
 | 패턴 등록 화면 | GET | `/admin/insert-pattern?prdgrIdx=` | `exhibition/insert-pattern` | 완료 |
 | 패턴 추가 | POST | `/admin/insert-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 완료 |
 | 패턴 삭제 | POST | `/admin/delete-pattern` | redirect `/admin/insert-pattern?prdgrIdx=` | 완료 |
-| 패턴 상세 | | | | 예정 |
-| 기획전 상품 등록 (p.4) | | | | 예정 |
+| 패턴 상세 추가 | POST | `/admin/insert-ptDetail` | redirect `/admin/insert-pattern?prdgrIdx=&prdptIdx=` | 완료 |
+| 패턴 상세 삭제 | POST | `/admin/delete-ptDetail` | redirect `/admin/insert-pattern?prdgrIdx=&prdptIdx=` | 완료 |
+| 기획전 상품 등록 화면 | GET | `/admin/insert-group-product?prdgrIdx=` | `exhibition/insert-group-product` | 완료 |
+| 기획전 상품 담기 | POST | `/admin/insert-group-product` | redirect `/admin/insert-group-product?prdgrIdx=` | 완료 |
+| 기획전 상품 전시여부 저장 | POST | `/admin/update-group-product` | redirect `/admin/insert-group-product?prdgrIdx=` | 완료 |
+| 기획전 상품 빼기 | POST | `/admin/delete-group-product` | redirect `/admin/insert-group-product?prdgrIdx=` | 완료 |
 
 ## 사용자
 | 기능 | 메서드 | URL | 결과 | 상태 |
 |---|---|---|---|---|
 | 기획전 목록 화면 | GET | `/exhibitions` | `exhibition-list` | 완료 |
 | 기획전 목록 데이터 | GET | `/api/exhibitions?brand=&theme=&page=` | JSON | 완료 |
-| 기획전 상세 (상단 패턴 + 하단 상품) | GET | 미정 | | 미정 |
+| 기획전 상세 화면 | GET | `/exhibitions/detail?prdgrIdx=` | `exhibition-detail` | 완료 |
+| 기획전 상세 상품 데이터 | GET | `/api/exhibitions/detail/products?prdgrIdx=&category=&page=` | JSON | 완료 |
 
 ## 상세
 
-### 상품 등록 `POST /admin/insert-product`
+### 테스트 상품 등록 `POST /admin/insert-product`
 | input name | 값 | 검증 |
 |---|---|---|
-| prdView | `Y` (해제 시 미전송) | |
+| prdView | `Y` (해제 시 `N`) | |
 | prdBr | 브랜드 영문 코드 (예: `BEANPOLE`) | |
 | prdCtgr | 카테고리 | |
 | prdName | 상품명 | 필수 |
 | prdPrc | 가격 (숫자) | 필수, 숫자만 |
 
 - 상품 목록 화면 model: `products` (List&lt;ProductInfoVo&gt;), `msg`
+
+### 기획전 상품 등록 화면 `GET /admin/insert-group-product`
+| 파라미터 | 필수 | 설명 |
+|---|---|---|
+| prdgrIdx | X | 있으면 그 기획전 선택 + 좌우 상품 리스트 표시 |
+
+| model | 타입 | 설명 |
+|---|---|---|
+| groups | List&lt;ProductGroupInfoVo&gt; | 기획전 select |
+| selectedGroup | ProductGroupInfoVo | prdgrIdx 있을 때만 |
+| products | List&lt;ProductInfoVo&gt; | 왼쪽: 같은 브랜드 중 아직 안 담은 상품 |
+| groupProducts | List&lt;ProductGroupProductVo&gt; | 오른쪽: 담긴 상품 (salePrc = 할인가) |
+| msg | String | flash |
+
+### 기획전 상품 담기 `POST /admin/insert-group-product`
+| input name | 값 | 설명 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 필수 |
+| prdIdxList | 상품 번호 (체크박스, 여러 개) | 체크 안 하면 "담을 상품을 선택하세요." 전시여부는 `Y`로 저장 |
+
+### 기획전 상품 전시여부 저장 `POST /admin/update-group-product`
+| input name | 값 | 설명 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 필수 |
+| viewIdxList | 전시상품 번호 (체크박스, 여러 개) | 체크한 상품은 `Y`, 나머지는 `N` |
+
+### 기획전 상품 빼기 `POST /admin/delete-group-product`
+| input name | 값 | 설명 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 필수 |
+| prdgrPrdIdxList | 전시상품 번호 (체크박스, 여러 개) | 체크 안 하면 "삭제할 상품을 선택하세요." |
 
 ### 기획전 등록 `GET/POST /admin/insert-productgroup`
 - GET model: `productGroupInfoVo`(prdgrView=`Y` 기본), `brands`(List&lt;String&gt;), `themes`(List&lt;String&gt;)
@@ -84,6 +120,25 @@
 | prdgrIdx | 기획전 번호 (hidden) | 삭제 후 돌아갈 기획전 |
 | prdptIdxList | 패턴 번호 (체크박스, 여러 개) | 체크 안 하면 "삭제할 패턴을 선택하세요." |
 
+### 패턴 상세 추가 `POST /admin/insert-ptDetail`
+| input name | 값 | 검증 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 필수 |
+| prdptIdx | 패턴 번호 (hidden) | 필수 |
+| ptDetailType | `img` / `text` / `movie` | 필수, 3개 값만 |
+| ptDetailDesc | 상세 텍스트 | |
+| ptDetailMv | 동영상 URL | |
+| ptDetailView | `Y` (해제 시 `N`) | |
+
+- 상세 이미지(`ptDetailImg`)는 업로드 미구현
+- 검증 실패 시 첫 번째 오류 문구를 flash `msg`로 전달
+
+### 패턴 상세 삭제 `POST /admin/delete-ptDetail`
+| input name | 값 | 설명 |
+|---|---|---|
+| prdgrIdx | 기획전 번호 (hidden) | 삭제 후 돌아갈 기획전 |
+| prdptIdx | 패턴 번호 (hidden) | 삭제 후 돌아갈 패턴 |
+| ptDetailIdxList | 패턴 상세 번호 (체크박스, 여러 개) | 체크 안 하면 "삭제할 상세패턴을 선택하세요." |
 
 ---
 

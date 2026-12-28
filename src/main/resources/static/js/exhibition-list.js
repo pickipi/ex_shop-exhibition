@@ -9,7 +9,9 @@ async function loadExhibitions(params) {
         }
 
         const data = await response.json()
-        console.log(data)
+       	
+		const errorList = document.getElementById("error-container")
+		errorList.innerHTML = ""
 
         renderExhibitions(data.items)
         renderPagination(data.currentPage, data.totalPages, 10, changeListPage)

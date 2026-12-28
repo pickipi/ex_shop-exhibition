@@ -7,11 +7,14 @@
 	table, th, td {
 		border: 1px solid black;
 	}
-/*	table{ 
-		width: 30%;
-		margin: 0 auto;
+	
+	td.br, td.ctgr {
+		text-align: center;
 	}
-*/
+	
+	td.prc {
+		text-align: right;
+	}
 </style>
 </head>
 <body>
@@ -20,15 +23,16 @@
 <table>
 	<tr><!--헤더-->
 		<th style="text-align:center;">브랜드</th> 
+		<th style="text-align:center;">카테고리</th> 
 		<th style="text-align:center;">상품명</th>
 		<th style="text-align:center;">가격</th>
 	</tr>
 	<tr th:each="p : ${products}">
-		<td th:text="${p.prdBr}">브랜드</td>
+		<td class="br" th:text="${p.prdBr}">브랜드</td>
+		<td class="ctgr" th:text="${p.prdCtgr}">카테고리</td>
 		<td th:text="${p.prdName}">상품명</td>
-		<td th:text="|${#numbers.formatInteger(p.prdPrc, 3, 'COMMA')}원|">가격</td> <!--가격 포맷팅-->
+		<td class="prc" th:text="|${#numbers.formatInteger(p.prdPrc, 3, 'COMMA')}원|">가격</td> <!--가격 포맷팅-->
 	</tr>
 </table>
-
 </body>
 </html>

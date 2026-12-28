@@ -19,8 +19,16 @@
 			</tr>
 			<tr>
 				<td><input type="checkbox" th:field="*{prdView}" value="Y" /></td><!--체크 = 전시(Y)-->
-				<td><input type="text" th:field="*{prdBr}" /></td>
-				<td><input type="text" th:field="*{prdCtgr}" /></td>
+				<td>
+					<select th:field="*{prdBr}">
+						<option th:each="br : ${brands}" th:value="${br}" th:text="${br}"></option>
+					</select>
+				</td>
+				<td>
+					<select th:field="*{prdCtgr}">
+						<option th:each="ct : ${category}" th:value="${ct}" th:text="${ct}"></option>
+					</select>
+				</td>
 				<td>
 					<input type="text" th:field="*{prdName}" required />
 					<span th:if="${#fields.hasErrors('prdName')}" th:errors="*{prdName}" style="color:red"></span>

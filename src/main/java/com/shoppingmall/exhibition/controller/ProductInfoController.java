@@ -28,7 +28,9 @@ public class ProductInfoController {
 	// 상품 등록 폼
 	@RequestMapping(value = "/admin/insert-product", method = RequestMethod.GET)
 	public String insertProductForm(Model model) {
-		model.addAttribute("productInfoVo", new ProductInfoVo());
+		ProductInfoVo productInfoVo = new ProductInfoVo();
+		productInfoVo.setPrdView("Y"); // 체크된 상태로 시작
+		model.addAttribute("productInfoVo", productInfoVo);
 		
 		return "exhibition/insert-product";
 	}
@@ -43,6 +45,7 @@ public class ProductInfoController {
 			return "exhibition/insert-product";
 		}
 		
+		if(productInfoVo.getPrdView() == null) productInfoVo.setPrdView("N");
 		productInfoService.insertProduct(productInfoVo);
 		redirectAttributes.addFlashAttribute("msg", "상품이 등록되었습니다.");
 		logger.info("상품 등록 완료 : {} - {}, {}", productInfoVo.getPrdIdx(), productInfoVo.getPrdName(), productInfoVo.getPrdPrc());

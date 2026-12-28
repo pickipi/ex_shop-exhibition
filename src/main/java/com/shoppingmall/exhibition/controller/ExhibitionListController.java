@@ -39,8 +39,6 @@ public class ExhibitionListController {
 
 		final int size = 60;
 
-		List<ExhibitionListVo> exhibitions = service.selectExhibitionList(brand, theme, page, size);
-
 		int totalCount = service.countExhibitionsList(brand, theme);
 
 		int totalPages = (int) Math.ceil((double) totalCount / size);
@@ -48,6 +46,8 @@ public class ExhibitionListController {
 		if (page < 1 || page > Math.max(1, totalPages)) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 페이지입니다.");
 		}
+
+		List<ExhibitionListVo> exhibitions = service.selectExhibitionList(brand, theme, page, size);
 
 		Map<String, Object> result = new HashMap<>();
 

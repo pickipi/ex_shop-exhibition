@@ -29,7 +29,7 @@ async function loadProducts(params) {
                 renderProductError("요청한 페이지를 찾을 수 없습니다.")
                 break
             case 500:
-                renderExhibitionError("서버에서 오류가 발생했습니다.")
+                renderProductError("서버에서 오류가 발생했습니다.")
                 break
             default:
                 renderProductError("상품 조회 중 오류가 발생했습니다.")

@@ -43,6 +43,11 @@ async function loadExhibitions(params) {
 function renderExhibitionError(title) {
     const list = document.getElementById("error-container")
     list.innerHTML = ""
+	
+	const exhibitionList = document.getElementById("exhibition-list")
+	exhibitionList.innerHTML = ""
+	const pagination = document.getElementById("pagination")
+	pagination.innerHTML = ""
 
     const errorHeadMsag = document.createElement("h1")
     errorHeadMsag.textContent = title

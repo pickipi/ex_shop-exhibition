@@ -19,8 +19,11 @@
 		margin-top: 10px;
 	}
 	.product-area > button { /*자식 요소인 버튼은 stretch하지 않음*/
-		align-self: center;
+		align-self: flex-start; /*stretch에서 제외 후 위에 배치*/
+		position: sticky; /*스크롤에 따라 위치 변경*/
+		top: 10px;
 	}
+
 	.product-box {
 		border: 1px solid black;
 		padding: 10px;
@@ -84,7 +87,7 @@
 				<button type="submit">전시여부 저장</button> | 
 				<button type="submit"
 						th:formaction="@{/admin/delete-group-product}"
-						onclick="return checkSelected(this.form, 'prdgrPrdIdxList', '뺄') &amp;&amp; confirm('선택한 상품을 기획전에서 빼시겠습니까? (왼쪽 목록으로 돌아갑니다.)');">◀ 빼기</button>
+						onclick="return checkSelected(this.form, 'prdgrPrdIdxList', '뺄');">◀ 빼기</button>
 			</div>
 			
 			 <table class="list">

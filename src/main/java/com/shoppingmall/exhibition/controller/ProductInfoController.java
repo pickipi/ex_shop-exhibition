@@ -34,7 +34,7 @@ public class ProductInfoController {
 	}
 	@ModelAttribute("categories")
 	public List<String> categories() {
-		return ProductOptions.CAREGORIES;
+		return ProductOptions.CATEGORIES;
 	}
 	
 	// 상품 등록 폼

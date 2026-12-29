@@ -11,7 +11,7 @@ async function loadProducts(params) {
         }
 
         const data = await response.json()
-
+		
         renderProducts(data.items)
         renderPagination(
             data.currentPage,

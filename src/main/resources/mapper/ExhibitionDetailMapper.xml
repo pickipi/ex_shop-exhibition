@@ -9,7 +9,8 @@
     <select id="selectExhibitionDetail" resultMap="com.shoppingmall.exhibition.mapper.ProductGroupInfoMapper.productGroupInfoMap">
         SELECT
             PRDGRIDX,
-            PRDGRNAME
+            PRDGRNAME,
+            PRDGRSALE
         FROM
             PRODUCTGROUPINFO
         <where>

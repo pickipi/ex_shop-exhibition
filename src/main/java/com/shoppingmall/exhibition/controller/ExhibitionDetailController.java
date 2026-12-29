@@ -13,8 +13,8 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.server.ResponseStatusException;
 
 import com.shoppingmall.exhibition.service.ExhibitionDetailService;
+import com.shoppingmall.exhibition.vo.ExhibitionProductVo;
 import com.shoppingmall.exhibition.vo.ProductGroupInfoVo;
-import com.shoppingmall.exhibition.vo.ProductInfoVo;
 
 @Controller
 public class ExhibitionDetailController {
@@ -47,7 +47,9 @@ public class ExhibitionDetailController {
 
 		final int size = 20;
 
-		if (service.selectExhibitionDetail(prdgrIdx) == null) {
+		ProductGroupInfoVo exhibitionDetail = service.selectExhibitionDetail(prdgrIdx);
+
+		if (exhibitionDetail == null) {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 기획상품입니다.");
 		}
 
@@ -59,7 +61,8 @@ public class ExhibitionDetailController {
 			throw new ResponseStatusException(HttpStatus.NOT_FOUND, "존재하지 않는 페이지입니다.");
 		}
 
-		List<ProductInfoVo> products = service.selectExhibitionProducts(prdgrIdx, category, page, size);
+		List<ExhibitionProductVo> products = service.selectExhibitionProducts(prdgrIdx, category, page, size,
+				exhibitionDetail.getPrdgrSale());
 
 		Map<String, Object> result = new HashMap<>();
 

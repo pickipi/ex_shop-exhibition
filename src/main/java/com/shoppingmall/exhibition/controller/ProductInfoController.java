@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.shoppingmall.exhibition.common.ProductOptions;
 import com.shoppingmall.exhibition.service.ProductInfoService;
 import com.shoppingmall.exhibition.vo.ProductInfoVo;
 
@@ -29,14 +30,11 @@ public class ProductInfoController {
 	// 상품 등록 시 브랜드를 선택하도록  
 	@ModelAttribute("brands")
 	public List<String> brands() {
-		return List.of("ADIDAS", "ARC'TERYX", "BEANPOLE", "BLACKYAK", "NIKE");
+		return ProductOptions.BRANDS;
 	}
-	@ModelAttribute("category")
-	public List<String> category() {
-		return List.of("아우터", "정장", "재킷/베스트", "원피스", "기타상의"
-						, "팬츠", "스커트", "기타하의", "언더웨어", "비치웨어"
-						, "유아", "패션잡화", "쥬얼리/시계", "가전제품", "화장품"
-						, "식품", "홈제품",  "기타용품");
+	@ModelAttribute("categories")
+	public List<String> categories() {
+		return ProductOptions.CATEGORIES;
 	}
 	
 	// 상품 등록 폼

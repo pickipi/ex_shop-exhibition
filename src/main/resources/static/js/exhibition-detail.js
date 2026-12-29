@@ -69,13 +69,34 @@ function renderProducts(items) {
         nameContainer.textContent = item.prdName
         cardContainer.appendChild(nameContainer)
 
-        const priceContainer = document.createElement("p")
+        const priceContainer = document.createElement("div")
         priceContainer.className = "product-price"
-        priceContainer.textContent =
-            Number(item.prdPrc).toLocaleString("ko-KR") + "원"
-        cardContainer.appendChild(priceContainer)
+		
+		if (item.saleRate > 0) {
+		    const originalPriceContainer = document.createElement("p")
+		    originalPriceContainer.className = "product-original-price"
+		    originalPriceContainer.textContent =
+		        Number(item.prdPrc).toLocaleString("ko-KR") + "원"
 
-        productContainer.appendChild(cardContainer)
+		    priceContainer.appendChild(originalPriceContainer)
+
+		    const saleRateContainer = document.createElement("span")
+		    saleRateContainer.className = "product-sale-rate"
+		    saleRateContainer.textContent = item.saleRate + "%"
+
+		    priceContainer.appendChild(saleRateContainer)
+		}
+
+		const salePriceContainer = document.createElement("span")
+		salePriceContainer.className = "product-sale-price"
+		salePriceContainer.textContent =
+		    Number(item.salePrc).toLocaleString("ko-KR") + "원"
+
+		priceContainer.appendChild(salePriceContainer)
+
+		cardContainer.appendChild(priceContainer)
+
+		productContainer.appendChild(cardContainer)
     }
 }
 

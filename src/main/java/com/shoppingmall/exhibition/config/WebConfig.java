@@ -9,7 +9,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer{
-	@Value("$(file.upload-dir") // application.yml 값 (./uploads) 주입
+	@Value("${file.upload-dir}") // application.yml 값 (./uploads) 주입
 	private String uploadDir;
 	
 	// 브라우저의 /uploads/** 요청을 실제 이미지가 담긴 디렉토리와 연결

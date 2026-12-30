@@ -36,3 +36,14 @@ main ← develop ← practice ← feat/#이슈번호-설명, fix/..., refactor/.
 ## 문서
 - [docs/convention.md](docs/convention.md) — 브랜치·커밋·PR 규칙
 - [docs/api.md](docs/api.md) — FE·BE 사이 API 약속 (URL, 요청·응답 JSON)
+
+### 개인 환경에서 준비할 파일 (GitHub에 올라가지 않음)
+경로는 프로젝트 최상위 폴더(`pom.xml`이 있는 위치) 기준
+
+| 경로 | 용도 | 준비 방법 |
+|---|---|---|
+| `src/main/resources/application-local.yml` | DB 접속 정보 | `.example` 파일을 복사해 비밀번호 입력 |
+| `src/main/resources/static/images/seed/` | 테스트 데이터용 이미지 | 폴더를 만들고 이미지 넣기. DB 값: `/images/seed/파일명` |
+| `uploads/` | 관리자 화면에서 올린 이미지 | 첫 업로드 때 자동 생성. DB 값: `/uploads/UUID.확장자` |
+
+- DB와 `uploads/`는 PC마다 따로이므로, PC를 옮길 때는 둘 다 옮겨야 이미지가 보임 (팀원 간 구글 드라이브 공유)

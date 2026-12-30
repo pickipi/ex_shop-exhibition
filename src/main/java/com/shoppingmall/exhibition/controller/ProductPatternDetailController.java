@@ -44,11 +44,9 @@ public class ProductPatternDetailController {
 			return backPage;
 		}
 		
-		try {
-			ptDetailVo.setPtDetailImg(imageService.store(imgFile)); // 저장 후 Vo에 경로를 담음
-		} catch(IllegalArgumentException e) {
-			bindingResult.rejectValue("ptDetailImg", "imageType", e.getMessage());
-			redirectAttributes.addFlashAttribute("msg", "상세 패턴 이미지를 추가하지 못했습니다.");
+		if("img".equals(ptDetailVo.getPtDetailType()) && ptDetailVo.getPtDetailImg() == null) {
+			redirectAttributes.addFlashAttribute("msg", "이미지 파일을 선택하세요.");
+			return backPage;
 		}
 		
 		// 체크 해제 (N)

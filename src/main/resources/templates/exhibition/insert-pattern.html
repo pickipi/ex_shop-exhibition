@@ -168,7 +168,7 @@
 				<tr th:each="d : ${ptDetails}">
 					<td><input type="checkbox" name="ptDetailIdxList" th:value="${d.ptDetailIdx}" /></td>
 					<td th:text="${ptDetailTypes[d.ptDetailType] != null} ? ${ptDetailTypes[d.ptDetailType]} : ${d.ptDetailType}">타입</td>
-					<td th:text="${d.ptDetailImg}">이미지</td>
+					<td><img th:if="${d.ptDetailImg}" th:src="@{${d.ptDetailImg}}" alt="상세패턴 이미지" style="max-width:150px;" /></td>
 					<td th:text="${d.ptDetailDesc}">텍스트</td>
 					<td th:text="${d.ptDetailMv}">동영상</td>
 					<td><input type="checkbox" th:checked="${d.ptDetailView == 'Y'}" disabled /></td>

@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.shoppingmall.exhibition.common.ProductOptions;
 import com.shoppingmall.exhibition.service.ImageStorageService;
 import com.shoppingmall.exhibition.service.ProductGroupInfoService;
 import com.shoppingmall.exhibition.vo.ProductGroupInfoVo;
@@ -31,7 +32,7 @@ public class ProductGroupController { // 기획전(상품그룹) 컨트롤러
 	// 기획전 브랜드 그룹
 	@ModelAttribute("brands")
 	public List<String> brands() {
-		return List.of("ADIDAS", "ARC'TERYX", "BEANPOLE", "BLACKYAK", "NIKE");
+		return ProductOptions.BRANDS;
 	}
 	
 	// 기획전 테마 그룹

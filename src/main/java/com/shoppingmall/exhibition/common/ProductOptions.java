@@ -3,7 +3,8 @@ package com.shoppingmall.exhibition.common;
 import java.util.List;
 
 public final class ProductOptions { // 상속 금지
-	public static final List<String> BRANDS = List.of("ADIDAS", "ARC'TERYX", "BEANPOLE", "BLACKYAK", "NIKE");
+	public static final List<String> BRANDS = List.of("ADIDAS", "ARC'TERYX", "BEANPOLE", "BLACKYAK", "NIKE"
+													, "GARMIN", "MONTBELL", "MILLET");
 	
 	public static final List<String> CATEGORIES = 
 			List.of("아우터", "정장", "재킷/베스트", "원피스", "기타상의"

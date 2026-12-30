@@ -125,7 +125,7 @@
 		<h1>패턴 상세</h1>
 	
 		<!--상세패턴 [추가/삭제] 추가 : th:action / 삭제 : th:formaction-->
-		<form th:action="@{/admin/insert-ptDetail}" th:object="${productPatternDetailVo}" method="post">
+		<form th:action="@{/admin/insert-ptDetail}" th:object="${productPatternDetailVo}" method="post" enctype="multipart/form-data">
 			<!--기획전/패턴 정보를 Idx로 담아 보냄 (추가/삭제 공통)-->
 			<input type="hidden" th:field="*{prdgrIdx}" />   
 			<input type="hidden" th:field="*{prdptIdx}" />
@@ -151,7 +151,10 @@
 						</select>
 					</td>
 					
-					<td>(이미지 업로드 : 선택된 파일이 없습니다.)</td>
+					<td>
+						<input type="file" name="imgFile" accept="image/*" />
+						<span th:errors="*{ptDetailImg}" style="color:red;"></span>
+					</td>
 					<td><input type="text" th:field="*{ptDetailDesc}" placeholder="패턴상세텍스트" /></td>
 					<td><input type="text" th:field="*{ptDetailMv}" placeholder="동영상 URL" /></td>
 					<td><input type="checkbox" th:field="*{ptDetailView}" value="Y" /></td>

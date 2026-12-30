@@ -8,8 +8,10 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.shoppingmall.exhibition.service.ImageStorageService;
 import com.shoppingmall.exhibition.service.PtDetailService;
 import com.shoppingmall.exhibition.vo.ProductPatternDetailVo;
 
@@ -21,10 +23,14 @@ public class ProductPatternDetailController {
 	@Autowired
 	PtDetailService ptDetailService;
 	
+	@Autowired
+	ImageStorageService imageService;
+	
 	// 상세 패턴 추가 (POST)
 	@RequestMapping(value = "/admin/insert-ptDetail", method = RequestMethod.POST)
 	public String insertPtDetail(@Valid ProductPatternDetailVo ptDetailVo,
 								BindingResult bindingResult,
+								@RequestParam(value = "imgFile", required = false) MultipartFile imgFile,
 								RedirectAttributes redirectAttributes) throws Exception {
 	
 		// 추가 후엔 같은 패턴의 상세화면으로 redirect
@@ -36,6 +42,13 @@ public class ProductPatternDetailController {
 			redirectAttributes.addFlashAttribute("msg", bindingResult.getAllErrors().get(0).getDefaultMessage());
 			
 			return backPage;
+		}
+		
+		try {
+			ptDetailVo.setPtDetailImg(imageService.store(imgFile)); // 저장 후 Vo에 경로를 담음
+		} catch(IllegalArgumentException e) {
+			bindingResult.rejectValue("ptDetailImg", "imageType", e.getMessage());
+			redirectAttributes.addFlashAttribute("msg", "상세 패턴 이미지를 추가하지 못했습니다.");
 		}
 		
 		// 체크 해제 (N)

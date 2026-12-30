@@ -11,7 +11,7 @@ async function loadExhibitions(params) {
         const data = await response.json()
        	
 		clearContainer("error-container")
-
+		
         renderExhibitions(data.items)
         renderPagination(data.currentPage, data.totalPages, 10, changeListPage)
 

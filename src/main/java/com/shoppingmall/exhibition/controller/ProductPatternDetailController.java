@@ -44,6 +44,15 @@ public class ProductPatternDetailController {
 			return backPage;
 		}
 		
+		// 파일 먼저 저장 후 경로를 Vo에 담음
+		try {
+			ptDetailVo.setPtDetailImg(imageService.store(imgFile));
+		} catch(IllegalArgumentException e) {
+			redirectAttributes.addFlashAttribute("msg", e.getMessage());
+			return backPage;
+		}
+		
+		// 저장 후에도 경로가 존재하지 않으면 (=파일 선택이 되지 않은 것)
 		if("img".equals(ptDetailVo.getPtDetailType()) && ptDetailVo.getPtDetailImg() == null) {
 			redirectAttributes.addFlashAttribute("msg", "이미지 파일을 선택하세요.");
 			return backPage;

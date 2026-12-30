@@ -85,9 +85,9 @@
 | input name | 값 | 검증 |
 |---|---|---|
 | prdgrName | 기획전명 | 필수 |
-| prdgrBr | `ADIDAS` / `ARC'TERYX` / `BEANPOLE` / `BLACKYAK` / `NIKE` | |
+| prdgrBr | `common/ProductOptions 참고` | |
 | prdgrTm | `NEW ARRIVAL` / `26FW NEW` / `OUTLET` / `BLACKFRIDAY` / `SUPER WEEK` | |
-| prdgrImg | 이미지 경로 (업로드 미구현) | |
+| imgFile | 대표 이미지 파일 | 선택, jpg·jpeg·png·gif·webp, 10MB 이하 |
 | prdgrPrriod | `yyyy-MM-dd~yyyy-MM-dd (prdgrStart~prdgrEnd)` | |
 | prdgrSale | 할인율 | 필수, 0~100 |
 | prdgrView | `Y` (해제 시 `N`) | |
@@ -130,7 +130,7 @@
 | ptDetailMv | 동영상 URL | |
 | ptDetailView | `Y` (해제 시 `N`) | |
 
-- 상세 이미지(`ptDetailImg`)는 업로드 미구현
+- `imgFile`: 상세 이미지 파일. `ptDetailType`이 `img`면 필수, jpg·jpeg·png·gif·webp, 10MB 이하
 - 검증 실패 시 첫 번째 오류 문구를 flash `msg`로 전달
 
 ### 패턴 상세 삭제 `POST /admin/delete-ptDetail`

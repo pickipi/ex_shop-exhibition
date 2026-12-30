@@ -9,22 +9,30 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import com.shoppingmall.exhibition.common.ProductOptions;
+import com.shoppingmall.exhibition.service.ImageStorageService;
 import com.shoppingmall.exhibition.service.ProductGroupInfoService;
 import com.shoppingmall.exhibition.vo.ProductGroupInfoVo;
 
 import jakarta.validation.Valid;
 
 @Controller
-public class ProductGroupController {
+public class ProductGroupController { // 기획전(상품그룹) 컨트롤러
+	
 	@Autowired
 	ProductGroupInfoService prdgrService;
+	
+	@Autowired
+	ImageStorageService imageService;
 	
 	// 기획전 브랜드 그룹
 	@ModelAttribute("brands")
 	public List<String> brands() {
-		return List.of("ADIDAS", "ARC'TERYX", "BEANPOLE", "BLACKYAK", "NIKE");
+		return ProductOptions.BRANDS;
 	}
 	
 	// 기획전 테마 그룹
@@ -47,6 +55,7 @@ public class ProductGroupController {
 	@RequestMapping(value = "/admin/insert-productgroup", method = RequestMethod.POST)
 	public String insertProductGroup(@Valid ProductGroupInfoVo prdgrVo,
 								BindingResult bindingResult,
+								@RequestParam(value = "imgFile", required = false) MultipartFile imgFile,
 								RedirectAttributes redirectAttributes) throws Exception {
 		
 		// (전시시작일 < 전시종료일) 검증 로직 추가
@@ -57,6 +66,13 @@ public class ProductGroupController {
 		}
 		
 		if(bindingResult.hasErrors()) {
+			return "exhibition/insert-productgroup";
+		}
+		
+		try {
+			prdgrVo.setPrdgrImg(imageService.store(imgFile)); // 저장 후 Vo에 경로를 담음
+		} catch(IllegalArgumentException e) {
+			bindingResult.rejectValue("prdgrImg", "imageType", e.getMessage());
 			return "exhibition/insert-productgroup";
 		}
 		
